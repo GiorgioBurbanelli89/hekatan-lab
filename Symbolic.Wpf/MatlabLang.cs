@@ -59,6 +59,15 @@ internal static class MatlabLang
         ("titulo", "%\" titulo — SI sale en el worksheet", Titulo),
         ("texto", "%' texto — SI sale en el worksheet", Texto),
         ("tic", "Bloque tic/toc (mide el tiempo)", TicToc),
+        // Notacion Calcpad: al pulsar Enter se reescribe a MATLAB (integral, arrayfun, fzero...)
+        ("$Area",     "Integral definida  →  integral(@(x) f, a, b, 'ArrayValued', true)", () => Dolar("$Area", "f(x)", "x", "a", "b")),
+        ("$Integral", "Integral definida  →  integral(@(x) f, a, b, 'ArrayValued', true)", () => Dolar("$Integral", "f(x)", "x", "a", "b")),
+        ("$Slope",    "Derivada en un punto  →  diferencia centrada", () => Dolar("$Slope", "f(x)", "x", "a", null)),
+        ("$Sum",      "Sumatoria  →  sum(arrayfun(@(k) f, a:b))", () => Dolar("$Sum", "f(k)", "k", "a", "b")),
+        ("$Product",  "Productoria  →  prod(arrayfun(@(k) f, a:b))", () => Dolar("$Product", "f(k)", "k", "a", "b")),
+        ("$Root",     "Raiz en [a b]  →  fzero(@(x) f, [a b])", () => Dolar("$Root", "f(x)", "x", "a", "b")),
+        ("$Sup",      "Maximo en [a b]  →  max(arrayfun(...))", () => Dolar("$Sup", "f(x)", "x", "a", "b")),
+        ("$Inf",      "Minimo en [a b]  →  min(arrayfun(...))", () => Dolar("$Inf", "f(x)", "x", "a", "b")),
     };
 
     /// <summary>Items del popup, filtrados por lo que ya se escribio.
@@ -132,6 +141,21 @@ internal static class MatlabLang
 
     private static SnippetReplaceableTextElement Hueco(string t) => new() { Text = t };
     private static SnippetTextElement Txt(string t) => new() { Text = t };
+
+    private static Snippet Dolar(string op, string f, string v, string a, string b)
+    {
+        var sn = new Snippet();
+        sn.Elements.Add(Txt(op + "{"));
+        sn.Elements.Add(Hueco(f));
+        sn.Elements.Add(Txt(" @ "));
+        sn.Elements.Add(Hueco(v));
+        sn.Elements.Add(Txt(" = "));
+        sn.Elements.Add(Hueco(a));
+        if (b != null) { sn.Elements.Add(Txt(" : ")); sn.Elements.Add(Hueco(b)); }
+        sn.Elements.Add(Txt("}"));
+        sn.Elements.Add(new SnippetCaretElement());
+        return sn;
+    }
 
     private static Snippet For()
     {

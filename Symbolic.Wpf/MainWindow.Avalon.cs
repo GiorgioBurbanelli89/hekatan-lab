@@ -658,15 +658,36 @@ namespace Calcpad.Wpf
         private void AvalonEditor_TextEntered(object sender, TextCompositionEventArgs e)
         {
             if (_avalonCompletion is not null) return;    // ya abierto: AvalonEdit filtra solo
-            if (e.Text.Length == 1 && (char.IsLetter(e.Text[0]) || e.Text[0] == '_'))
+            if (e.Text.Length == 1 && (char.IsLetter(e.Text[0]) || e.Text[0] == '_' || e.Text[0] == '$'))
             {
                 var prefijo = PalabraActual();
-                if (prefijo.Length >= 2) MostrarAutocompletado(prefijo);
+                if (prefijo.Length >= 2 || prefijo == "$") MostrarAutocompletado(prefijo);
             }
+        }
+
+        /// <summary>Notación Calcpad ($Area, $Sum, $Slope…) → MATLAB puro EN EL SCRIPT, como en el editor
+        /// clásico (<c>TranspileParagraph</c>): al pulsar Enter se reescribe la línea que se deja.</summary>
+        private void TranspilarLineaActual()
+        {
+            try
+            {
+                var doc = AvalonEditor.Document;
+                var linea = doc.GetLineByOffset(AvalonEditor.CaretOffset);
+                string texto = doc.GetText(linea.Offset, linea.Length);
+                if (!Calcpad.Core.DollarTranspiler.ContainsMathOp(texto)) return;
+                string nuevo = Calcpad.Core.DollarTranspiler.Transpile(texto);
+                if (string.Equals(nuevo, texto, StringComparison.Ordinal)) return;
+                int ini = linea.Offset;
+                doc.Replace(ini, linea.Length, nuevo);
+                AvalonEditor.CaretOffset = ini + nuevo.Length;
+            }
+            catch { }
         }
 
         private void AvalonEditor_PreviewKeyDown(object sender, KeyEventArgs e)
         {
+            if (e.Key == Key.Enter && Keyboard.Modifiers == ModifierKeys.None && _avalonCompletion is null)
+                TranspilarLineaActual();
             if (e.Key == Key.Space && (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
             {
                 MostrarAutocompletado(PalabraActual());
@@ -684,6 +705,7 @@ namespace Calcpad.Wpf
                 if (char.IsLetterOrDigit(c) || c == '_') ini--;
                 else break;
             }
+            if (ini > 0 && doc.GetCharAt(ini - 1) == '$') ini--;     // notacion Calcpad: $Area, $Sum...
             return doc.GetText(ini, caret - ini);
         }
 
