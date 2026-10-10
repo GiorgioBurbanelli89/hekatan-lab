@@ -4644,7 +4644,7 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
                 return new MValue(s);
             };
             _builtins["interp1"] = a => {
-                // interp1(x, y, xq[, method]) — method: 'linear' (default), 'spline', 'pchip', 'nearest'
+                // interp1(x, y, xq[, method]) — method: 'linear' (default), 'spline', 'pchip', 'makima', 'akima', 'nearest'
                 if (a.Length < 3) throw new MatlabRuntimeException("interp1(x, y, xq[, method])");
                 var x = a[0].Data; var Y = a[1]; var xq = a[2];
                 string method = a.Length >= 4 && a[3].IsString ? a[3].StringValue : "linear";
@@ -4662,6 +4662,7 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
                         MValue col;
                         if (method == "spline") col = SplineInterp(x, yc, xq);
                         else if (method == "pchip") col = PchipInterp(x, yc, xq);
+                        else if (method == "makima" || method == "akima") col = AkimaInterp(x, yc, xq, method == "makima");
                         else
                         {
                             col = new MValue(nq, 1);
@@ -4690,6 +4691,7 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
                 var y = Y.Data;
                 if (method == "spline") return SplineInterp(x, y, xq);
                 if (method == "pchip")  return PchipInterp(x, y, xq);
+                if (method == "makima" || method == "akima") return AkimaInterp(x, y, xq, method == "makima");
                 if (method == "nearest")
                 {
                     MValue Near(double q)
@@ -4856,6 +4858,10 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
             _builtins["pchip"] = a => {
                 if (a.Length < 3) throw new MatlabRuntimeException("pchip(x, y, xq)");
                 return PchipInterp(a[0].Data, a[1].Data, a[2]);
+            };
+            _builtins["makima"] = a => {
+                if (a.Length < 3) throw new MatlabRuntimeException("makima(x, y, xq)");
+                return AkimaInterp(a[0].Data, a[1].Data, a[2], true);
             };
             _builtins["cumtrapz"] = a => {
                 MValue y; double[] x = null;
@@ -11023,6 +11029,44 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
             return r;
         }
         // ─── PCHIP (monotonic cubic) ────────────────────────────────────────
+        // Akima (1970) y su variante modificada 'makima' (MATLAB R2016a+): pendientes por medias ponderadas,
+        // sin oscilaciones tipo spline. Extrapolacion de pendientes como MATLAB: m(-1)=2m0-m1, m(-2)=2m(-1)-m0, etc.
+        private static MValue AkimaInterp(double[] x, double[] y, MValue xq, bool modified)
+        {
+            int n = x.Length;
+            if (n < 2) throw new MatlabRuntimeException("makima: need at least 2 points");
+            var h = new double[n - 1];
+            var m = new double[n + 3];                       // m[k+2] = pendiente del tramo k, k=-2..n
+            for (int i = 0; i < n - 1; i++) { h[i] = x[i + 1] - x[i]; m[i + 2] = (y[i + 1] - y[i]) / h[i]; }
+            var d = new double[n];
+            if (n == 2) { d[0] = d[1] = m[2]; }
+            else
+            {
+                m[1] = 2 * m[2] - m[3]; m[0] = 2 * m[1] - m[2];
+                m[n + 1] = 2 * m[n] - m[n - 1]; m[n + 2] = 2 * m[n + 1] - m[n];
+                for (int i = 0; i < n; i++)
+                {
+                    double a = m[i + 3], b = m[i + 2], c = m[i + 1], e = m[i];       // m_{i+1}, m_i, m_{i-1}, m_{i-2}
+                    double w1 = Math.Abs(a - b), w2 = Math.Abs(c - e);
+                    if (modified) { w1 += Math.Abs(a + b) / 2; w2 += Math.Abs(c + e) / 2; }
+                    d[i] = (w1 + w2) == 0 ? (b + c) / 2 : (w1 * c + w2 * b) / (w1 + w2);
+                }
+            }
+            double Eval(double q)
+            {
+                if (q <= x[0]) return y[0];
+                if (q >= x[n - 1]) return y[n - 1];
+                int lo = 0, hi = n - 1;
+                while (hi - lo > 1) { int mid = (lo + hi) / 2; if (x[mid] <= q) lo = mid; else hi = mid; }
+                double t = (q - x[lo]) / h[lo], t2 = t * t, t3 = t2 * t;
+                return (2 * t3 - 3 * t2 + 1) * y[lo] + (t3 - 2 * t2 + t) * h[lo] * d[lo] + (-2 * t3 + 3 * t2) * y[hi] + (t3 - t2) * h[lo] * d[hi];
+            }
+            if (xq.IsScalar) return new MValue(Eval(xq.Scalar));
+            var r = new MValue(xq.Rows, xq.Cols);
+            for (int i = 0; i < xq.Data.Length; i++) r.Data[i] = Eval(xq.Data[i]);
+            return r;
+        }
+
         private static MValue PchipInterp(double[] x, double[] y, MValue xq)
         {
             int n = x.Length;
