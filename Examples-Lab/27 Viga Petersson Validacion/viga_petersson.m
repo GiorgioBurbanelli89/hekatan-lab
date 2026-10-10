@@ -43,10 +43,10 @@ used=unique(reshape(els,[],1)); usedof=sort([2*used-1; 2*used]);
 sup=nid(1,1); top=[]; for i=1:nxn, if xs(i)>=980, top=[top nid(i,nyn)]; end; end   % placa de carga
 fix=[2*sup]; for j=1:nyn, if ys(j)>=100, fix=[fix 2*nid(nxn,j)-1]; end; end        % simetria en x=1000
 fix=[fix 2*top]; free=setdiff(usedof,fix);
-% ---- referencias: ensayo (leido del grafico del benchmark, +-3 por ciento) y Abaqus CDP ----
+% ---- referencias: ensayo (leido del grafico del benchmark, +-3 por ciento) y Abaqus CDP (corrida propia: abaqus/pet_cdp.inp, mismo mallado) ----
 uex=[0 0.138 0.252 0.399 0.447 0.578 0.659 0.748 0.805]; Pex=[0 425 702 800 772 609 490 425 395];
-uab=[0.004 0.049 0.124 0.200 0.274 0.350 0.424 0.500 0.575 0.649 0.724 0.800 0.874 0.950 1.025 1.099 1.175 1.249 1.325 1.400 1.474];
-Pab=[17 126 316 491 640 756 838 882 887 848 784 727 679 638 600 564 530 497 464 432 401];
+uab=[0.050 0.120 0.190 0.260 0.330 0.400 0.470 0.540 0.610 0.680 0.750 0.820 0.890 0.960 1.030 1.100 1.170 1.240 1.310 1.380 1.450];
+Pab=[128 305 470 612 726 808 856 869 842 784 727 680 637 598 562 528 495 462 430 398 365];
 figure('Color','w','Position',[60 60 900 560]); colormap(jet(256));
 Upk=zeros(ng,1); dpk=zeros(NE,1); upk=0;
 eps0=ft/E; kap_c=eps0*ones(NE,1); dv=zeros(NE,1); PD=zeros(nstep+1,2); nok=0;

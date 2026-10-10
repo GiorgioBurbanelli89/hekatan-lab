@@ -1,0 +1,6 @@
+Validacion de la viga de Petersson contra Abaqus 2017 (misma malla, CPS4, nodo a nodo).
+1) python mk_inp.py 5 0.2 elastic  -> pet_elastic.inp ; abaqus job=pet_elastic ; abaqus python ext.py pet_elastic
+   gp_dump.m (Lab/MATLAB) escribe lab_S.csv. Orden de puntos de Gauss de Abaqus: (--),(+-),(-+),(++); el del .m: (--),(+-),(++),(-+).
+   RESULTADO: 9120 puntos de Gauss, Lab = Abaqus a 1.2e-7 MPa; reaccion total 510.3750 N (Abaqus) = 510.37499 N (Lab/MATLAB).
+2) python mk_inp.py 5 1.5 cdp -> pet_cdp.inp (CDP con ley bilineal de Petersson en desplazamiento); abaqus python ext3.py -> abq_curve.csv
+   RESULTADO: pico Abaqus 869 N a 0.54 mm; Lab 848 N a 0.49 mm (-2.4 %). CDP y el dano escalar de Lab son modelos distintos: el pico y la rama de ablandamiento NO coinciden a 4 decimales.

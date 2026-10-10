@@ -13224,6 +13224,13 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
                 var c = SymMatOps.ScalarMul(new SymConst(-1), x.SymCells);
                 return MValue.NewSymMatrix(c);
             }
+            if (x.IsSparseReal && u.Op == "-")                     // -K sobre CSR: antes MapUnary leia .Data=null y daba CEROS
+            {
+                var nv = new double[x.SparseVals.Length];
+                for (int k = 0; k < nv.Length; k++) nv[k] = -x.SparseVals[k];
+                return MValue.NewSparseCSR(x.Rows, x.Cols, nv, (int[])x.SparseCols.Clone(), (int[])x.SparseRowPtr.Clone());
+            }
+            if (x.IsSparseReal && u.Op != "+" && u.Op != "'" && u.Op != ".'") x = x.ToDense();
             return u.Op switch
             {
                 "-" => MapUnary(x, v => -v),
