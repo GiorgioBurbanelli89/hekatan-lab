@@ -46,6 +46,7 @@ fix=[fix 2*top]; free=setdiff(usedof,fix);
 % ---- referencias: ensayo (leido del grafico del benchmark, +-3 por ciento) y Abaqus CDP (corrida propia: abaqus/pet_cdp.inp, mismo mallado) ----
 uex=[0 0.138 0.252 0.399 0.447 0.578 0.659 0.748 0.805]; Pex=[0 425 702 800 772 609 490 425 395];
 uab=[0.050 0.120 0.190 0.260 0.330 0.400 0.470 0.540 0.610 0.680 0.750 0.820 0.890 0.960 1.030 1.100 1.170 1.240 1.310 1.380 1.450];
+uos=[0.1 0.2 0.3 0.4 0.5 0.6 0.8 1.0 1.2 1.4]; Pos=[255 492 678 799 847 813 657 552 462 374];   % OpenSees ASDConcrete3D (opensees/run_ops.py)
 Pab=[128 305 470 612 726 808 856 869 842 784 727 680 637 598 562 528 495 462 430 398 365];
 figure('Color','w','Position',[60 60 900 560]); colormap(jet(256));
 Upk=zeros(ng,1); dpk=zeros(NE,1); upk=0;
@@ -94,11 +95,11 @@ axis equal; axis([-20 2020 -40 240]); caxis([0 0.99]); colorbar;
 title(sprintf('Pico: u=%.2f mm, P=%.0f N  (deformada x15)  -  pase el cursor para ver los desplazamientos',upk,max(PD(:,2)))); xlabel('x (mm)'); ylabel('y (mm)');
 [pm,ip]=max(PD(:,2)); [pa,ia]=max(Pab);
 fprintf('Pico Lab = %.0f N a %.2f mm | Abaqus = %.0f N a %.2f mm | ensayo ~800 N a 0.40 mm\n',pm,PD(ip,1),pa,uab(ia));
-fprintf('   u(mm)   Lab(N)   Abaqus(N)   Ensayo(N)\n');
+fprintf('   u(mm)   Lab(N)   Abaqus(N)   OpenSees-ASD(N)   Ensayo(N)\n');
 for uu=[0.1 0.2 0.3 0.4 0.5 0.6 0.8 1.0 1.2 1.4]
   if uu<=uex(end), pe=sprintf('%.0f',interp1(uex,Pex,uu)); else pe='-'; end
   if uu<=PD(end,1), pl=sprintf('%.0f',interp1(PD(:,1),PD(:,2),uu)); else pl='-'; end
-  fprintf('   %.1f     %s      %.0f        %s\n',uu,pl,interp1(uab,Pab,uu),pe);
+  fprintf('   %.1f     %s      %.0f        %.0f             %s\n',uu,pl,interp1(uab,Pab,uu),interp1(uos,Pos,uu,'linear','extrap'),pe);
 end
 fprintf('Grieta: %d elementos con d>0.3, x de %.0f a %.0f mm, y de %.0f a %.0f mm (entalla en x=980..1000, y<100)\n',length(ic),min(cx(ic,1)),max(cx(ic,1)),min(cx(ic,2)),max(cx(ic,2)));
 fprintf('Elementos con d>0.3 lejos de la entalla (x<900): %d\n',sum(cx(ic,1)<900));

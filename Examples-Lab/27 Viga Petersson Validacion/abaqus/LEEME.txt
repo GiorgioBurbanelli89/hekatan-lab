@@ -4,3 +4,9 @@ Validacion de la viga de Petersson contra Abaqus 2017 (misma malla, CPS4, nodo a
    RESULTADO: 9120 puntos de Gauss, Lab = Abaqus a 1.2e-7 MPa; reaccion total 510.3750 N (Abaqus) = 510.37499 N (Lab/MATLAB).
 2) python mk_inp.py 5 1.5 cdp -> pet_cdp.inp (CDP con ley bilineal de Petersson en desplazamiento); abaqus python ext3.py -> abq_curve.csv
    RESULTADO: pico Abaqus 869 N a 0.54 mm; Lab 848 N a 0.49 mm (-2.4 %). CDP y el dano escalar de Lab son modelos distintos: el pico y la rama de ablandamiento NO coinciden a 4 decimales.
+
+== OpenSees ASDConcrete3D (opensees/run_ops.py, openseespy 3.7, ASDEA) ==
+Misma malla, quad PlaneStress + ASDConcrete3D con la ley bilineal de Petersson en tabla (-Te/-Ts/-Td) y -autoRegularization lch=5.
+ python run_ops.py implicit 0.02 1 ops_el   -> esfuerzos por PG elasticos: vs Abaqus 1.5e-4 MPa de 0.58 (0.03 %)
+ python run_ops.py implicit 1.5 150 ops_imp -> curva: pico OpenSees 846.7 N a 0.52 mm | Lab 848 N a 0.49 mm (0.15 %) | Abaqus CDP 869 N
+ Toda la curva Lab vs OpenSees dentro de ~1 %.
