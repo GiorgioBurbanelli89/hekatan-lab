@@ -14,3 +14,10 @@ RESULTADO (hc=5; con hc=2.5 el pico de Lab es 9.44 kN: objetivo de malla):
 Lab y ASD coinciden entre si (3-5 %), y ambos dan pico 9.5-10 kN contra 7.67 medido (+23 a +30 %); la cola de Lab es ~2x la medida.
 La rigidez inicial SI coincide (CMOD 0.01: +0.7 %). NO se calibro nada para que cuadre. COMSOL (crack band, mismos datos publicados) da pico 7.8 kN:
 causa de la diferencia NO identificada (definicion de la ley exponencial, deformacion equivalente de Rankine, geometria de la entalla, ft/GF reales).
+
+== OpenSees.dll de hekatan-opensees (test/OpenSees.dll, compilado 26-jun-2026 del clon oficial de junio 2026) ==
+cmp_dll_pip.py : un ladrillo en traccion con la ley exponencial. DLL (Tcl via tkinter) vs openseespy 3.7.1 (pip): pico 97.0912 N en ambos,
+                 diferencia maxima 3.2e-7 (relativa) en TODA la curva de ablandamiento -> el ASDConcrete3D del clon = el del paquete pip.
+run_greg_dll.py: la probeta completa con el DLL (ladrillos 3D de lado hc, sin PlaneStress) NO corre: el DLL tiene los solvers rotos
+                 (UmfPack -> segfault; DGESV "parameter 7 invalid" = mangling Fortran de MinGW, el envoltorio PlaneStress lo usa; ProfileSPD
+                 "ran out of memory" con 10k GDL). Para usarlo en la probeta hace falta recompilar con el mangling arreglado (horas, GB de disco).
