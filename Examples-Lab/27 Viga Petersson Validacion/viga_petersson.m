@@ -85,9 +85,12 @@ cx=zeros(NE,2); for ee=1:NE, cx(ee,:)=mean(XY(els(ee,:),:),1); end; ic=find(dv>0
 ux=Upk(1:2:end); uy=Upk(2:2:end); Hd=zeros(NE,4);
 for ee=1:NE, nn=els(ee,:); Hd(ee,:)=[mean(ux(nn)) mean(uy(nn)) mean(sqrt(ux(nn).^2+uy(nn).^2)) dpk(ee)]; end
 figure('Color','w','Position',[80 80 1000 520]); colormap(jet(256)); hold on;
-patch('Vertices',XY+15*[ux uy],'Faces',els,'FaceVertexCData',dpk,'FaceColor','flat','EdgeColor','none');
+% viga COMPLETA: se refleja la media viga respecto a x=1000 (simetria): entalla de 40 mm entera
+nn0=size(XY,1); XYc=[XY; 2000-XY(:,1) XY(:,2)]; elc=[els; nn0+els(:,[2 1 4 3])];
+uxc=[ux; -ux]; uyc=[uy; uy]; dpc=[dpk; dpk]; Hd=[Hd; -Hd(:,1) Hd(:,2:4)];
+patch('Vertices',XYc+15*[uxc uyc],'Faces',elc,'FaceVertexCData',dpc,'FaceColor','flat','EdgeColor','none');
 hoverdata(Hd,'u_x (mm)|u_y (mm)|u total (mm)|dano d');
-axis equal; axis([-20 1020 -40 240]); caxis([0 0.99]); colorbar;
+axis equal; axis([-20 2020 -40 240]); caxis([0 0.99]); colorbar;
 title(sprintf('Pico: u=%.2f mm, P=%.0f N  (deformada x15)  -  pase el cursor para ver los desplazamientos',upk,max(PD(:,2)))); xlabel('x (mm)'); ylabel('y (mm)');
 [pm,ip]=max(PD(:,2)); [pa,ia]=max(Pab);
 fprintf('Pico Lab = %.0f N a %.2f mm | Abaqus = %.0f N a %.2f mm | ensayo ~800 N a 0.40 mm\n',pm,PD(ip,1),pa,uab(ia));
