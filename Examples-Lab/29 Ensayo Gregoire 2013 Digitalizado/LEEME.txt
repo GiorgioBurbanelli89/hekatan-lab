@@ -34,3 +34,9 @@ Picos: Lab 9.49 | ASD 10.0 | Abaqus 10.31 kN (a CMOD 0.058)  vs ensayo 7.67 kN.
 CONCLUSION: tres programas independientes dan 9.5-10.3 kN con E=37 GPa, ft=3.9, GF=85 J/m2 y ley exponencial; el ensayo da 7.67 (-20 a -26 %).
 La diferencia con el ensayo NO viene del codigo: viene de los datos/ley de entrada (ft o GF efectivos de la probeta, ley de ablandamiento, dispersion).
 El COMSOL publicado (7.8 kN) es el unico que lo reproduce y no se pudo verificar su definicion de h.
+
+== BUSQUEDA de propiedades reales (10-oct) ==
+Articulo original (Gregoire et al. 2013, IJNAMG 37:1434, DOI 10.1002/nag.2180): solo la ficha en HAL (hal-00823394), sin PDF abierto; no se obtuvieron ft ni GF medidos.
+Wosatko et al., JTAM (jtam.pl, PDF abierto): modela la MISMA probeta (D2: 700x200, tramo 500, espesor 50) con E=37000, nu=0.21, fc=42.3, y umbral de dano k0=9.46e-5 => ft=3.5 MPa (no 3.9).
+SENSIBILIDAD (no calibracion): Lab con ft=3.5, GF=85 J/m2, hc=5: pico 8.92 kN (+16 % vs 7.67); CMOD 0.1: 7.33 vs 3.91; CMOD 0.2: 3.58 vs 1.59.
+=> bajar ft ayuda al pico pero NO a la cola: la rama de ablandamiento medida cae ~2x mas rapido que la exponencial con GF=85 J/m2. Falta GF real del articulo.
