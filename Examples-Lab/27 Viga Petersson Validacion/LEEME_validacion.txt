@@ -10,3 +10,9 @@ Misma malla, quad PlaneStress + ASDConcrete3D con la ley bilineal de Petersson e
  python run_ops.py implicit 0.02 1 ops_el   -> esfuerzos por PG elasticos: vs Abaqus 1.5e-4 MPa de 0.58 (0.03 %)
  python run_ops.py implicit 1.5 150 ops_imp -> curva: pico OpenSees 846.7 N a 0.52 mm | Lab 848 N a 0.49 mm (0.15 %) | Abaqus CDP 869 N
  Toda la curva Lab vs OpenSees dentro de ~1 %.
+
+== AVISO (10-oct): la columna "Ensayo" NO esta respaldada ==
+Busqueda en linea: no existen datos tabulados de Petersson 1981 (reporte TVBM-1006, Lund). Las figuras del benchmark Abaqus 3.2.11
+(sxmnotch-*-ts-nls) son resultados de Abaqus (pico ~870-890 N a ~0.55 mm), no ensayo. La figura con "measured data" de COMSOL es de OTRA
+probeta (Dn=200, E=37 GPa, ft=3.9, carga vs CMOD). La curva uex/Pex (pico 800 N a 0.40 mm) del .m no tiene fuente trazable: se rotula
+"Ref. no verificada". La validacion solida es Lab = Abaqus (elastico, 1e-7) y Lab ~ OpenSees ASD (curva ~1 %); contra el ensayo real queda ABIERTO.

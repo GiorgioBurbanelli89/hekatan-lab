@@ -8,7 +8,7 @@ function [PD,XY,els,dv]=viga_petersson(hc)
 %    luz l=2000, canto d=200, espesor b=50, entalla a=100 y ancho e=40 mm (N, mm, MPa)
 %    E=30 GPa, nu=0.2, ft=3.33 MPa, GF=124 N/m; ablandamiento bilineal de Petersson
 %    (ft,0) -> (ft/3, 0.8 GF/ft) -> (0, 3.6 GF/ft).
-%  Referencia: ensayo (pico ~800 N a ~0.40 mm) y Abaqus CDP con la misma malla y ley.
+%  Referencia NO verificada (pico ~800 N a ~0.40 mm; sin fuente trazable, ver LEEME_validacion) y Abaqus CDP con la misma malla y ley.
 % =====================================================================================
 if nargin<1, hc=5; end
 E=30000; nu=0.2; ft=3.33; GF=0.124; t=50; w1=0.8*GF/ft; wu=3.6*GF/ft; umax=1.5; nstep=150;
@@ -43,7 +43,7 @@ used=unique(reshape(els,[],1)); usedof=sort([2*used-1; 2*used]);
 sup=nid(1,1); top=[]; for i=1:nxn, if xs(i)>=980, top=[top nid(i,nyn)]; end; end   % placa de carga
 fix=[2*sup]; for j=1:nyn, if ys(j)>=100, fix=[fix 2*nid(nxn,j)-1]; end; end        % simetria en x=1000
 fix=[fix 2*top]; free=setdiff(usedof,fix);
-% ---- referencias: ensayo (leido del grafico del benchmark, +-3 por ciento) y Abaqus CDP (corrida propia: abaqus/pet_cdp.inp, mismo mallado) ----
+% ---- referencias: curva 'Ref.' SIN FUENTE VERIFICADA (no son datos publicados tabulados; las figuras del benchmark Abaqus 3.2.11 son resultados de Abaqus, no ensayo) y Abaqus CDP (corrida propia: abaqus/pet_cdp.inp, mismo mallado) ----
 uex=[0 0.138 0.252 0.399 0.447 0.578 0.659 0.748 0.805]; Pex=[0 425 702 800 772 609 490 425 395];
 uab=[0.050 0.120 0.190 0.260 0.330 0.400 0.470 0.540 0.610 0.680 0.750 0.820 0.890 0.960 1.030 1.100 1.170 1.240 1.310 1.380 1.450];
 uos=[0.1 0.2 0.3 0.4 0.5 0.6 0.8 1.0 1.2 1.4]; Pos=[255 492 678 799 847 813 657 552 462 374];   % OpenSees ASDConcrete3D (opensees/run_ops.py)
@@ -94,8 +94,8 @@ hoverdata(Hd,'u_x (mm)|u_y (mm)|u total (mm)|dano d');
 axis equal; axis([-20 2020 -40 240]); caxis([0 0.99]); colorbar;
 title(sprintf('Pico: u=%.2f mm, P=%.0f N  (deformada x15)  -  pase el cursor para ver los desplazamientos',upk,max(PD(:,2)))); xlabel('x (mm)'); ylabel('y (mm)');
 [pm,ip]=max(PD(:,2)); [pa,ia]=max(Pab);
-fprintf('Pico Lab = %.0f N a %.2f mm | Abaqus = %.0f N a %.2f mm | ensayo ~800 N a 0.40 mm\n',pm,PD(ip,1),pa,uab(ia));
-fprintf('   u(mm)   Lab(N)   Abaqus(N)   OpenSees-ASD(N)   Ensayo(N)\n');
+fprintf('Pico Lab = %.0f N a %.2f mm | Abaqus = %.0f N a %.2f mm | Ref. no verificada ~800 N a 0.40 mm\n',pm,PD(ip,1),pa,uab(ia));
+fprintf('   u(mm)   Lab(N)   Abaqus(N)   OpenSees-ASD(N)   Ref.noverif.(N)\n');
 for uu=[0.1 0.2 0.3 0.4 0.5 0.6 0.8 1.0 1.2 1.4]
   if uu<=uex(end), pe=sprintf('%.0f',interp1(uex,Pex,uu)); else pe='-'; end
   if uu<=PD(end,1), pl=sprintf('%.0f',interp1(PD(:,1),PD(:,2),uu)); else pl='-'; end
