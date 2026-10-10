@@ -1,0 +1,16 @@
+Ensayo de Gregoire, Rojas-Solano, Pijaudier-Cabot (2013) vs Hekatan Lab vs OpenSees ASDConcrete3D.
+Probeta Dn=200, tramo 500, entalla 40, espesor 50, E=37 GPa, nu=0.21, ft=3.9 MPa, GF=85 J/m2, ley EXPONENCIAL, tension plana, medio modelo.
+medido_gregoire2013_CMOD_kN.csv : 61 puntos del vector de la Fig.2 de COMSOL "Cracking of a Notched Beam" (+-0.002 mm, +-0.02 kN).
+ensayo_gregoire2013.m  : grafica Akima (makima) + cursor virtual.   gregoire_lab.m : Lab (lazo_dano.m, ley 3 exponencial, CMOD en PD(:,3)).
+run_greg_ops.py        : OpenSees ASD (python run_greg_ops.py 5 0.30 120 salida.csv).
+RESULTADO (hc=5; con hc=2.5 el pico de Lab es 9.44 kN: objetivo de malla):
+  CMOD mm   Lab kN   ASD kN   Ensayo kN
+  0.010     3.75     3.94     3.73
+  0.020     6.64     6.84     6.42
+  0.035     8.93     9.17     7.67
+  0.050     9.48     9.98     7.44
+  0.100     7.63     -        3.91      (ASD no converge despues de CMOD 0.1)
+  0.200     3.54     -        1.59
+Lab y ASD coinciden entre si (3-5 %), y ambos dan pico 9.5-10 kN contra 7.67 medido (+23 a +30 %); la cola de Lab es ~2x la medida.
+La rigidez inicial SI coincide (CMOD 0.01: +0.7 %). NO se calibro nada para que cuadre. COMSOL (crack band, mismos datos publicados) da pico 7.8 kN:
+causa de la diferencia NO identificada (definicion de la ley exponencial, deformacion equivalente de Rankine, geometria de la entalla, ft/GF reales).
