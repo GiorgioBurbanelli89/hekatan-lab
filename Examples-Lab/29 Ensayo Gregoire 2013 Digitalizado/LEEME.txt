@@ -21,3 +21,16 @@ cmp_dll_pip.py : un ladrillo en traccion con la ley exponencial. DLL (Tcl via tk
 run_greg_dll.py: la probeta completa con el DLL (ladrillos 3D de lado hc, sin PlaneStress) NO corre: el DLL tiene los solvers rotos
                  (UmfPack -> segfault; DGESV "parameter 7 invalid" = mangling Fortran de MinGW, el envoltorio PlaneStress lo usa; ProfileSPD
                  "ran out of memory" con 10k GDL). Para usarlo en la probeta hace falta recompilar con el mangling arreglado (horas, GB de disco).
+
+== TERCER JUEZ: Abaqus 2017 CDP (abaqus/mk_greg_inp.py + ext_greg.py; misma malla hc=5, ley exponencial en desplazamiento) ==
+  CMOD mm   Lab    ASD    Abaqus   Ensayo (kN)
+  0.010     3.75   3.94   3.95     3.73
+  0.020     6.64   6.84   6.87     6.42
+  0.035     8.93   9.17   9.28     7.67
+  0.050     9.48   9.98   10.21    7.44
+  0.100     7.63   -      8.80     3.91
+  0.200     3.54   -      4.46     1.59
+Picos: Lab 9.49 | ASD 10.0 | Abaqus 10.31 kN (a CMOD 0.058)  vs ensayo 7.67 kN.
+CONCLUSION: tres programas independientes dan 9.5-10.3 kN con E=37 GPa, ft=3.9, GF=85 J/m2 y ley exponencial; el ensayo da 7.67 (-20 a -26 %).
+La diferencia con el ensayo NO viene del codigo: viene de los datos/ley de entrada (ft o GF efectivos de la probeta, ley de ablandamiento, dispersion).
+El COMSOL publicado (7.8 kN) es el unico que lo reproduce y no se pudo verificar su definicion de h.
