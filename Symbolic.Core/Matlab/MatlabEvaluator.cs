@@ -576,6 +576,17 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
         {
             Globals = new MatlabScope();
             RegisterBuiltins();
+            // Un builtin que no conoce CSR (usa .Data) recibe la version densa: correcto siempre
+            // (antes: "Index was outside the bounds" con speye/sparse en sum, diag, etc.).
+            var sparseAware = new HashSet<string> { "sparse", "full", "issparse", "spsolve", "decomposition", "nnz", "nonzeros", "density",
+                "size", "numel", "length", "isempty", "ndims", "rows", "columns", "class", "isnumeric", "isreal", "isscalar",
+                "isvector", "ismatrix", "issquare", "isa", "isfloat", "spones", "spy" };
+            foreach (var k in _builtins.Keys.ToList())
+            {
+                if (sparseAware.Contains(k)) continue;
+                var f0 = _builtins[k];
+                _builtins[k] = a => { MValue[] b2 = a; for (int i = 0; i < a.Length; i++) if (a[i] != null && a[i].IsSparseReal) { if (ReferenceEquals(b2, a)) b2 = (MValue[])a.Clone(); b2[i] = a[i].ToDense(); } return f0(b2); };
+            }
         }
 
         // ─── Función registry (MATLAB built-ins) ────────────────────────────
@@ -970,30 +981,31 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
             }
             MValue TripletsToCsr(int m, int n, double[] ii, double[] jj, double[] ss)
             {
-                // Acumular duplicados, ordenar por (row, col)
-                var dict = new Dictionary<long, double>();
-                for (int k = 0; k < ii.Length; k++)
+                // Orden por fila (conteo) + orden por columna dentro de la fila + suma de duplicados.
+                // Sin Dictionary ni OrderBy global (antes ~2x mas lento que MATLAB).
+                int cnt = ii.Length; var cntRow = new int[m + 1];
+                for (int k = 0; k < cnt; k++) { int r = (int)ii[k] - 1, c = (int)jj[k] - 1; if (r >= 0 && r < m && c >= 0 && c < n) cntRow[r + 1]++; }
+                for (int r = 0; r < m; r++) cntRow[r + 1] += cntRow[r];
+                int tot = cntRow[m]; var pos = (int[])cntRow.Clone(); var tc = new int[tot]; var tv = new double[tot];
+                for (int k = 0; k < cnt; k++)
                 {
-                    int r = (int)ii[k] - 1, c = (int)jj[k] - 1;
-                    if (r < 0 || r >= m || c < 0 || c >= n) continue;
-                    long key = (long)r * n + c;
-                    if (dict.TryGetValue(key, out var existing)) dict[key] = existing + ss[k];
-                    else dict[key] = ss[k];
+                    int r = (int)ii[k] - 1, c = (int)jj[k] - 1; if (r < 0 || r >= m || c < 0 || c >= n) continue;
+                    int q = pos[r]++; tc[q] = c; tv[q] = ss[k];
                 }
-                var sortedKeys = dict.Keys.OrderBy(k => k).ToArray();
-                var vals = new double[sortedKeys.Length];
-                var cols = new int[sortedKeys.Length];
-                var rowPtr = new int[m + 1];
-                int idx = 0; int curRow = 0;
-                foreach (var key in sortedKeys)
+                var vals = new double[tot]; var cols = new int[tot]; var rowPtr = new int[m + 1]; int idx = 0;
+                for (int r = 0; r < m; r++)
                 {
-                    int r = (int)(key / n), c = (int)(key % n);
-                    while (curRow <= r) { rowPtr[curRow++] = idx; }
-                    vals[idx] = dict[key];
-                    cols[idx] = c;
-                    idx++;
+                    int a0 = cntRow[r], a1 = cntRow[r + 1];
+                    if (a1 - a0 > 1) Array.Sort(tc, tv, a0, a1 - a0);
+                    int start = idx;
+                    for (int q = a0; q < a1; q++)
+                    {
+                        if (idx > start && cols[idx - 1] == tc[q]) vals[idx - 1] += tv[q];
+                        else { cols[idx] = tc[q]; vals[idx] = tv[q]; idx++; }
+                    }
+                    rowPtr[r + 1] = idx;
                 }
-                while (curRow <= m) rowPtr[curRow++] = idx;
+                if (idx < tot) { Array.Resize(ref vals, idx); Array.Resize(ref cols, idx); }
                 return MValue.NewSparseCSR(m, n, vals, cols, rowPtr);
             }
             _builtins["spdiags"] = a => {
@@ -1016,9 +1028,10 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
             _builtins["speye"] = a => {
                 int n = (int)a[0].Scalar;
                 int m = a.Length > 1 ? (int)a[1].Scalar : n;
-                var r = new MValue(n, m);
-                for (int i = 0; i < Math.Min(n, m); i++) r.Set(i, i, 1);
-                return r;
+                int d = Math.Min(n, m); var cI = new int[d]; var vI = new double[d]; var rI = new int[n + 1];
+                for (int i = 0; i < d; i++) { cI[i] = i; vI[i] = 1; }
+                for (int i = 0; i <= n; i++) rI[i] = Math.Min(i, d);
+                return MValue.NewSparseCSR(n, m, vI, cI, rI);              // CSR real (antes denso n x m)
             };
             _builtins["spones"] = a => {
                 var v = a[0];
@@ -9998,6 +10011,41 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
             return false;
         }
 
+        /// <summary>sparse+-sparse (misma forma, mezcla de filas CSR), sparse*escalar, escalar*sparse y
+        /// sparse/escalar sin densificar. Otro caso → null (el caller densifica como antes).</summary>
+        private static MValue TrySparseBinary(MValue a, MValue b, char op)
+        {
+            if (a.IsComplex || b.IsComplex) return null;
+            if (a.IsSparseReal && b.IsSparseReal)
+            {
+                if ((op != '+' && op != '-') || a.Rows != b.Rows || a.Cols != b.Cols) return null;
+                double sg = op == '+' ? 1.0 : -1.0;
+                var vals = new List<double>(a.SparseVals.Length + b.SparseVals.Length);
+                var cols = new List<int>(vals.Capacity); var rp = new int[a.Rows + 1];
+                for (int i = 0; i < a.Rows; i++)
+                {
+                    int p = a.SparseRowPtr[i], pe = a.SparseRowPtr[i + 1], q = b.SparseRowPtr[i], qe = b.SparseRowPtr[i + 1];
+                    while (p < pe || q < qe)
+                    {
+                        int ca = p < pe ? a.SparseCols[p] : int.MaxValue, cb = q < qe ? b.SparseCols[q] : int.MaxValue;
+                        if (ca == cb) { vals.Add(a.SparseVals[p++] + sg * b.SparseVals[q++]); cols.Add(ca); }
+                        else if (ca < cb) { vals.Add(a.SparseVals[p++]); cols.Add(ca); }
+                        else { vals.Add(sg * b.SparseVals[q++]); cols.Add(cb); }
+                    }
+                    rp[i + 1] = vals.Count;
+                }
+                return MValue.NewSparseCSR(a.Rows, a.Cols, vals.ToArray(), cols.ToArray(), rp);
+            }
+            MValue sp = a.IsSparseReal ? a : b, sc = a.IsSparseReal ? b : a;
+            if (!sc.IsScalar || sc.IsComplex || sc.HasAnyUnit || sp.HasAnyUnit) return null;
+            double c = sc.Scalar;
+            if (op == '*') { }
+            else if (op == '/' && a.IsSparseReal) c = 1.0 / c;
+            else return null;
+            var v2 = new double[sp.SparseVals.Length];
+            for (int k = 0; k < v2.Length; k++) v2[k] = op == '/' ? sp.SparseVals[k] / sc.Scalar : sp.SparseVals[k] * c;
+            return MValue.NewSparseCSR(sp.Rows, sp.Cols, v2, (int[])sp.SparseCols.Clone(), (int[])sp.SparseRowPtr.Clone());
+        }
         /// <summary>Element-wise SIMD para + - .* ./ sobre reales densos de misma forma o
         /// con un escalar. El MapBinary generico llama un delegado Func por elemento, que el
         /// JIT de .NET NO vectoriza (~20x mas lento que MATLAB en matrices grandes). Aqui se
@@ -10006,7 +10054,8 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
         /// Bit-identico: cada elemento es una op IEEE independiente, sin reordenar.</summary>
         private static MValue MapBinaryFast(MValue a, MValue b, char op)
         {
-            if (a.IsComplex || b.IsComplex || a.IsSparseReal || b.IsSparseReal) return null;
+            if (a.IsSparseReal || b.IsSparseReal) return TrySparseBinary(a, b, op);   // CSR se queda CSR (K + c*speye)
+            if (a.IsComplex || b.IsComplex) return null;
             bool aS = a.IsScalar, bS = b.IsScalar;
             if (aS && bS) return null;                       // scalar-scalar: lo hace el caller
             int w = System.Numerics.Vector<double>.Count;
@@ -12807,6 +12856,8 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
 
         private MValue IndexedAssign(MValue m, List<MatlabNode> idxNodes, MValue v, MatlabScope scope)
         {
+            if (m != null && m.IsSparseReal) m = m.ToDense();   // A(i,j)=v sobre CSR: pasa a denso (correcto; antes fallaba)
+            if (v != null && v.IsSparseReal) v = v.ToDense();
             var res = IndexedAssignCore(m, idxNodes, v, scope);
             if ((!v.HasAnyUnit && !m.HasUnitData) || res == null || res.Data == null
                 || res.IsString || res.Fields != null || res.CellData != null
@@ -13750,10 +13801,11 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
 
         private static MValue MatMul(MValue a, MValue b)
         {
-            if (a.IsScalar || b.IsScalar) return MapBinary(a, b, (x, y) => x * y);
+            if (a.IsScalar || b.IsScalar) return ((a.IsSparseReal || b.IsSparseReal) ? TrySparseBinary(a, b, '*') : null) ?? MapBinary(a, b, (x, y) => x * y);
             if (a.Cols != b.Rows)
                 throw new MatlabRuntimeException($"Matrix multiplication: {a.Rows}×{a.Cols} * {b.Rows}×{b.Cols}");
             // Sparse-Mat path: A·B con A sparse → SpMM eficiente
+            if (a.IsSparseReal && b.IsSparseReal) b = b.ToDense();
             if (a.IsSparseReal)
             {
                 var r = new MValue(a.Rows, b.Cols);

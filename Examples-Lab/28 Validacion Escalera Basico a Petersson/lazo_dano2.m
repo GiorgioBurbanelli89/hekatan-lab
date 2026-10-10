@@ -25,12 +25,14 @@ used=unique(reshape(els,[],1)); usedof=sort([2*used-1; 2*used]);
 free=setdiff(usedof,[fixd(:); drvd(:)]);
 if isempty(fext), fext=zeros(ng,1); end
 eps0=ftE/E; kap_c=eps0; dv=zeros(NE,1); nstep=length(uvals);
-PD=zeros(nstep+1,2); firstcrack=NaN; U=zeros(ng,1);
+PD=zeros(nstep+1,2); firstcrack=NaN; U=zeros(ng,1); roto=false; nok=0;
 for st=1:nstep
-  u=uvals(st);
+  u=uvals(st); if roto, break; end
   for it=1:150
     K=sparse(I,Jj,V0.*repelem(1-dv,64),ng,ng);
-    U=zeros(ng,1); U(drvd)=drvdir*u; R=fext-K*U; U(free)=K(free,free)\R(free);
+    U=zeros(ng,1); U(drvd)=drvdir*u; R=fext-K*U;
+    try, U(free)=K(free,free)\R(free);
+    catch, roto=true; break; end            % la seccion se separo por completo: K singular
     dold=dv; kap=kap_c;
     for ee=1:NE
       ft=ftE(ee); w1=0.8*GF/ft; wu=3.6*GF/ft; wl=2*GF/ft;
@@ -47,9 +49,11 @@ for st=1:nstep
     end
     if max(abs(dv-dold))<1e-4, break; end
   end
+  if roto, break; end
   kap_c=kap;
-  Rf=K*U; PD(st+1,:)=[u, sum(Rf(drvd))];
+  Rf=K*U; PD(st+1,:)=[u, sum(Rf(drvd))]; nok=st;
 end
+PD=PD(1:nok+1,:);
 end
 function dN=shp(xi,et)
 dN=0.25*[-(1-et) (1-et) (1+et) -(1+et); -(1-xi) -(1+xi) (1+xi) (1-xi)];
