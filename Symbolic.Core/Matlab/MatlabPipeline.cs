@@ -705,7 +705,7 @@ namespace Calcpad.Core.Matlab
                 }
                 catch (Exception ex)
                 {
-                    sb.Append($"<p class=\"err\" id=\"line-{stmtLine}\">Internal error: {System.Net.WebUtility.HtmlEncode(ex.Message)} (line {LineLink(stmtLine)})</p>\n");
+                    sb.Append($"<p class=\"err\" id=\"line-{stmtLine}\">Internal error: {System.Net.WebUtility.HtmlEncode(ex.Message)}{(Environment.GetEnvironmentVariable("HK_TRACE") == "1" ? "<pre>" + System.Net.WebUtility.HtmlEncode(ex.StackTrace) + "</pre>" : "")} (line {LineLink(stmtLine)})</p>\n");
                     continue;
                 }
                 // Flush disp buffer.

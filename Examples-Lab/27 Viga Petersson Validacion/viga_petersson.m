@@ -65,7 +65,7 @@ for st=1:nstep
       if kap(ee)>eps0
         w=(kap(ee)-eps0)*he(ee);                              % abertura de fisura (banda)
         if w<w1, fac=1-(2/3)*w/w1; else fac=max(0,(1/3)*(1-(w-w1)/(wu-w1))); end
-        dv(ee)=min(0.99999,1-fac*eps0/kap(ee));               % bilineal de Petersson, area = GF
+        dv(ee)=min(1-1e-9,1-fac*eps0/kap(ee));               % bilineal de Petersson, area = GF
       end
     end
     if max(abs(dv-dold))<1e-4, break; end

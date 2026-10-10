@@ -237,6 +237,13 @@ namespace Calcpad.Core.Matlab
 
         public double Scalar => Data[0];
         public double At(int r, int c) => Data[r * Cols + c];
+        /// <summary>Elemento (r,c) 0-based de una CSR (busqueda binaria en la fila; 0 si no esta).</summary>
+        public double SparseAt(int r, int c)
+        {
+            int lo = SparseRowPtr[r], hi = SparseRowPtr[r + 1] - 1;
+            while (lo <= hi) { int mid = (lo + hi) >> 1; int cm = SparseCols[mid]; if (cm == c) return SparseVals[mid]; if (cm < c) lo = mid + 1; else hi = mid - 1; }
+            return 0.0;
+        }
         public void Set(int r, int c, double v) => Data[r * Cols + c] = v;
 
         // Densifica una matriz sparse CSR → densa (row-major). Si ya es densa, la
@@ -14383,7 +14390,7 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
             // NECESITA el contexto _endCtx (que este fast-path NO empuja). Debe caer al
             // camino general de abajo; por eso IsFastIdx excluye el identificador `end`.
             if (!m.Is3D && !m.IsString && m.CellData == null && m.Symbolic == null
-                && m.SymCells == null && m.Fields == null && m.Imag == null && m.Data != null)
+                && m.SymCells == null && m.Fields == null && m.Imag == null && m.Data != null && !m.IsSparseReal)
             {
                 int ndf = idxNodes.Count;
                 if (ndf == 1 && IsFastIdx(idxNodes[0]))
@@ -14524,7 +14531,7 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
                         throw new MatlabRuntimeException($"Index {li + 1} out of bounds");
                     // MATLAB column-major linear → 0-based: col = li/Rows, row = li%Rows
                     int col = li / m.Rows, row = li - col * m.Rows;
-                    r.Data[k] = m.At(row, col);
+                    r.Data[k] = m.IsSparseReal ? m.SparseAt(row, col) : m.At(row, col);
                 }
                 return r;
             }
@@ -14539,7 +14546,7 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
                     if (rr < 0 || rr >= m.Rows || cc < 0 || cc >= m.Cols)
                         throw new MatlabRuntimeException($"Index ({rr + 1}, {cc + 1}) out of {m.Rows}×{m.Cols}");
                     if (m.IsSymMatrix) return MValue.NewSymbolic(m.SymCells[rr, cc]);
-                    return new MValue(m.At(rr, cc));
+                    return new MValue(m.IsSparseReal ? m.SparseAt(rr, cc) : m.At(rr, cc));
                 }
                 // Matriz simbólica: submatriz → sub-matriz simbólica.
                 if (m.IsSymMatrix)

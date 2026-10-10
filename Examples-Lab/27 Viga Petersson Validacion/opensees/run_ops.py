@@ -48,4 +48,12 @@ if mode!='implex' or True:
             for g in range(1,5):
                 r=ops.eleResponse(k,'material',str(g),'stress')
                 f.write('%d,%d,%.10g,%.10g,%.10g\n'%(k,g,r[0],r[1],r[2]))
+with open(out+'_D.csv','w') as f:
+    for k in range(1,len(els)+1):
+        dd=[];cw=[]
+        for g in range(1,5):
+            r=ops.eleResponse(k,'material',str(g),'damage'); dd.append(r[0])
+            try: cw.append(ops.eleResponse(k,'material',str(g),'crackWidth')[0])
+            except Exception: cw.append(0.)
+        f.write('%d,%.8f,%.8f'%(k,np.mean(dd),max(cw))+chr(10))
 print('listo',len(rows),'pasos; P final %.2f'%rows[-1][1])
