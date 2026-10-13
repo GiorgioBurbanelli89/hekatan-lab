@@ -10466,8 +10466,13 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
             // min(X, Y) elementwise con broadcast escalar
             var X = a[0]; var Y = a[1];
             if (X.IsScalar && Y.IsScalar) return new MValue(op(X.Scalar, Y.Scalar));
-            int r = Math.Max(X.Rows, Y.Rows), c = Math.Max(X.Cols, Y.Cols);
+            // Tamaño del resultado con la regla de broadcast de MATLAB: una dimensión 1 se expande a la otra.
+            // Antes era Math.Max(X.Rows, Y.Rows): con X VACÍA (0×1, p.ej. a(m) con m todo falso) y un escalar salía
+            // 1×1 y luego i % X.Rows = i % 0 reventaba ("Index in position 1 is invalid: 0"). MATLAB: min(zeros(0,1),5) = zeros(0,1).
+            int r = X.Rows == 1 ? Y.Rows : (Y.Rows == 1 ? X.Rows : Math.Max(X.Rows, Y.Rows));
+            int c = X.Cols == 1 ? Y.Cols : (Y.Cols == 1 ? X.Cols : Math.Max(X.Cols, Y.Cols));
             var res = new MValue(r, c);
+            if (r == 0 || c == 0) return res;
             for (int i = 0; i < r; i++)
                 for (int j = 0; j < c; j++)
                 {
@@ -11296,6 +11301,10 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
                                        : Transpose(MatlabLinAlg.Linsolve(Transpose(b), Transpose(a)));
         /// <summary>A./B del JIT: division element-wise (con broadcast 1×1), como el interprete.</summary>
         public static MValue JitMatEwDiv(MValue a, MValue b) => MapBinaryFast(a, b, '/') ?? MapBinary(a, b, (x, y) => x / y);
+        /// <summary>A.*B del JIT: producto element-wise (con broadcast 1×1), como el interprete. Antes el JIT mandaba
+        /// ".*" entre dos matrices a JitMatMul (producto MATRICIAL): s = sign(x).*s dentro de una funcion daba
+        /// "Matrix multiplication: 3×1 * 3×1" (abs/sqrt no lo notaban porque van por la fusion SIMD).</summary>
+        public static MValue JitMatEwMul(MValue a, MValue b) => MapBinaryFast(a, b, '*') ?? MapBinary(a, b, (x, y) => x * y);
         /// <summary>A\B del JIT = mldivide MATLAB: resuelve A·x=B (Linsolve); si alguno es escalar,
         /// reverse element-wise. Reusa una factorizacion retenida si A la trae.</summary>
         public static MValue JitMatLDiv(MValue a, MValue b) =>
@@ -11491,6 +11500,28 @@ if(!window.__hktdraw){window.__hktdraw=function(spec){
             //    v quedaba sin escribir);
             //  - si no, numel(vals) debe ser numel(idx);
             //  - un vector (o vacio) CRECE si idx pasa de su largo; una matriz no.
+            // MÁSCARA LÓGICA (v(m) = x con m = a > c): Lab no tiene tipo lógico y el intérprete la reconoce por su
+            // forma (mismo numel que el destino y solo 0/1, ver ResolveIndex). Este camino del JIT (el que usan las
+            // FUNCIONES) tomaba los 0/1 como posiciones: con m todo falso daba "Index in position 1 is invalid: 0", y
+            // s(m) = vacío daba "3 vs 0". Se convierte a las posiciones verdaderas, en orden columna-mayor como MATLAB.
+            if (idx.Data != null && dst.Data != null && idx.Data.Length == dst.Data.Length && idx.Data.Length > 0)
+            {
+                bool mask = true;
+                foreach (var x in idx.Data) if (x != 0 && x != 1) { mask = false; break; }
+                if (mask)
+                {
+                    var hits = new List<double>();
+                    int mr = idx.Rows, mc = idx.Cols;
+                    if (mr <= 1 || mc <= 1) { for (int p = 0; p < idx.Data.Length; p++) if (idx.Data[p] != 0) hits.Add(p + 1); }
+                    else for (int c = 0; c < mc; c++) for (int r = 0; r < mr; r++) if (idx.Data[r * mc + c] != 0) hits.Add(r * mc + c + 1);
+                    // posiciones de ALMACENAMIENTO (1-based) en el orden de MATLAB; con el mismo tamaño que dst
+                    var res = new MValue(dst.Rows, dst.Cols); System.Array.Copy(dst.Data, res.Data, dst.Data.Length);
+                    if (!vals.IsScalar && (vals.Data == null ? 0 : vals.Data.Length) != hits.Count)
+                        throw new MatlabRuntimeException($"Unable to perform assignment because the left and right sides have a different number of elements ({hits.Count} vs {(vals.Data == null ? 0 : vals.Data.Length)})");
+                    for (int k = 0; k < hits.Count; k++) res.Data[(int)hits[k] - 1] = vals.IsScalar ? vals.Scalar : vals.Data[k];
+                    return res;
+                }
+            }
             int n = idx.Data == null ? 0 : idx.Data.Length;
             bool sc = vals.IsScalar;
             if (!sc && (vals.Data == null || vals.Data.Length != n))

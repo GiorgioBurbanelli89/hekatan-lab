@@ -1,0 +1,17 @@
+Viga 1φ16 (ρ = 0.53 %) del ensayo de Bello (2014, Atılım) en Hekatan Lab: Q4 en tensión plana (media viga), grieta ROTATORIA
+coaxial con banda de fisura, compresión de Sargin (fib 2010), barra con DESLIZAMIENTO (ley τ-s del fib MC2010 por zonas),
+estribos Ø8 c/100 en los vanos de cortante (separación contada en la Fig. 3-1: SUPUESTO), f_t aleatoria CV 18 % (fib)
+con generador propio de semilla fija, IMPL-EX (un sistema por paso). Ensayo embebido: curva de la Fig. 4-12 (vector del PDF).
+
+correr_matlab.m : misma hoja en MATLAB R2017a (juez del código).  correr_lab.py : la hoja en la ventana de Lab por --ctl.
+matlab_PD.csv / matlab_final.png : última corrida de MATLAB (hasta 12 mm).
+
+ESTADO (13-oct-2026):
+- Lab = MATLAB: rigidez vectorizada 2e-14; paso elástico 6e-12; hasta u = 2.0 mm U a 6e-9. Desde ahí el ablandamiento
+  amplifica el redondeo de los solvers dispersos (un elemento fisura un paso antes o después): P difiere hasta ~2 %.
+- Para correr en Lab hubo que arreglar 3 fallos del MOTOR (tests/numeric/mascara_vacia_y_ewmul_en_funcion.m, 6/6 = MATLAB):
+  min(vacío, escalar), máscara lógica en asignación dentro de funciones (JIT), y ".*" entre matrices en el JIT.
+  El Lab INSTALADO (24-sep) todavía no los tiene: hace falta compilar e instalar.
+- Contra el ENSAYO: NO cuadra todavía. Con los datos de la tesis (fy = 525 de la probeta, d = 210) la fluencia a mano sale
+  11-14 % arriba de la meseta medida en las 4 vigas ligeras; Bello con su análisis seccional también (+3 a +22 %, Tabla 5-5).
+  El modelo fisura ~11 kN (efecto de tamaño, fct,fl = 1.35 ft) contra 7.5 kN medido. La grieta rotatoria pasa de Mn a 12 mm.

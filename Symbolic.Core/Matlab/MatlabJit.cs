@@ -256,6 +256,7 @@ namespace Calcpad.Core.Matlab
         internal static readonly MethodInfo MIsEmpty       = typeof(MatlabEvaluator).GetMethod(nameof(MatlabEvaluator.JitIsEmpty));
         internal static readonly MethodInfo MMatDiv        = typeof(MatlabEvaluator).GetMethod(nameof(MatlabEvaluator.JitMatDiv));
         internal static readonly MethodInfo MMatEwDiv      = typeof(MatlabEvaluator).GetMethod(nameof(MatlabEvaluator.JitMatEwDiv));
+        internal static readonly MethodInfo MMatEwMul      = typeof(MatlabEvaluator).GetMethod(nameof(MatlabEvaluator.JitMatEwMul));
         internal static readonly MethodInfo MMatLDiv       = typeof(MatlabEvaluator).GetMethod(nameof(MatlabEvaluator.JitMatLDiv));
         internal static readonly MethodInfo MMakeRange     = typeof(MatlabEvaluator).GetMethod(nameof(MatlabEvaluator.JitMakeRange));
         internal static readonly MethodInfo MMatColon      = typeof(MatlabEvaluator).GetMethod(nameof(MatlabEvaluator.JitMatColon));
@@ -1819,11 +1820,11 @@ namespace Calcpad.Core.Matlab
                                 if (mt == null || sc == null) return null;
                                 return Expression.Call(JitCtx.MMatScalarMul, mt, sc);
                             }
-                            // matrix * matrix
+                            // matrix * matrix  ("*" = producto matricial; ".*" = element-wise)
                             var Lm = ConvertExprAsKind(b.Left, cc, TKind.Matrix);
                             var Rm = ConvertExprAsKind(b.Right, cc, TKind.Matrix);
                             if (Lm == null || Rm == null) return null;
-                            return Expression.Call(JitCtx.MMatMul, Lm, Rm);
+                            return Expression.Call(b.Op == ".*" ? JitCtx.MMatEwMul : JitCtx.MMatMul, Lm, Rm);
                         }
                         if (b.Op == "+" || b.Op == "-")
                         {
