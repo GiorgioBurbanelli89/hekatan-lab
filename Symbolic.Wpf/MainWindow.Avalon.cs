@@ -331,6 +331,7 @@ namespace Calcpad.Wpf
                     if (!IsAutoRun || !EditorPlegableActivo) return;
                     _autoRun = false;
                     _renderSinParpadeo = true;   // swap atómico: sin página en blanco intermedia
+                    try { _scrollY = await _wv2Warper.GetScrollYAsync(); } catch { }   // la salida se queda donde estaba
                     await AutoRun();
                 };
             }

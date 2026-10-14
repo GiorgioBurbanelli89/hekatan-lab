@@ -622,7 +622,7 @@ namespace Calcpad.Core.Matlab
                     double val = _figCHi - (_figCHi - _figCLo) * q / (double)NT;
                     double top = cbH * q / (double)NT;
                     ticks.Append($"<div style=\"position:absolute;left:24px;top:{(top - 7).ToString("F0", Inv)}px;"
-                               + $"font:10px sans-serif;color:#333;white-space:nowrap\">&ndash; {val.ToString("G3", Inv)}</div>");
+                               + $"font:10px sans-serif;color:{PlotFg};white-space:nowrap\">&ndash; {val.ToString("G3", Inv)}</div>");
                 }
                 cbar = $"<div style=\"display:inline-block;vertical-align:top;margin-left:12px;position:relative;height:{cbH}px;width:64px\">"
                      + $"<div style=\"width:18px;height:{cbH}px;border:1px solid #888;background:linear-gradient(to bottom, {stops})\"></div>"
