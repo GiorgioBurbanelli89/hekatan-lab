@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Slider WASM en vivo</title>
+<style>body{font:14px sans-serif;margin:12px;background:#EDE4CE;color:#222}#bar{padding:8px 0;border-bottom:1px solid #0002;margin-bottom:8px}#out{min-height:420px}input[type=range]{width:340px;vertical-align:middle}.matlab-plot{width:640px;height:480px}</style>
+<script type="module" src="./main.js?v=5"></script></head>
+<body>
+<div id="bar"><b>Radio</b> <input id="s" type="range" min="1" max="10" step="0.05" value="3"> <span id="v">3.00</span> m &nbsp; <small id="fps" style="color:#888"></small></div>
+<div id="out">cargando motor WASM…</div>
+<script>
+var SCRIPT = [
+ "r = Radio;",
+ "A = pi*r^2;",
+ "disp(['Radio = ', num2str(r,'%.2f'), ' m   ->   Area = ', num2str(A,'%.4f'), ' m^2'])",
+ "th = linspace(0, 2*pi, 160);",
+ "figure; plot(r*cos(th), r*sin(th), 'b', 'LineWidth', 2); axis equal; grid on;",
+ "title(['Radio ', num2str(r,'%.2f'), ' m  -  Area = ', num2str(A,'%.3f')])"
+].join("\n");
+function run(v){
+  if(!window.calcpadLabWasm || !window.calcpadLabWasm.convertCtl) return;
+  var t=performance.now();
+  var html = window.calcpadLabWasm.convertCtl(SCRIPT, JSON.stringify({Radio:+v}));
+  var out=document.getElementById('out'), tmp=document.createElement('div'); tmp.innerHTML=html;
+  tmp.querySelectorAll('script').forEach(function(o){var s=document.createElement('script');s.textContent=o.textContent;o.parentNode.replaceChild(s,o);});
+  out.innerHTML=''; while(tmp.firstChild) out.appendChild(tmp.firstChild);
+  document.getElementById('fps').textContent=(performance.now()-t).toFixed(0)+' ms/frame (en vivo)';
+}
+var s=document.getElementById('s'), v=document.getElementById('v');
+s.addEventListener('input', function(){ v.textContent=(+this.value).toFixed(2); run(this.value); });
+window.addEventListener('calcpad-lab-wasm-ready', function(){ run(s.value); });
+</script></body></html>

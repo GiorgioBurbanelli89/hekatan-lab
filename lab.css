@@ -1,0 +1,1092 @@
+        body {
+            background-color: white;
+            color: black;
+            font-size: 11pt;
+            font-family: 'Segoe UI', 'Arial Nova', Helvetica, sans-serif;
+            margin-left: 5mm;
+            max-width: 190mm;
+        }
+
+        .book {
+            margin: 0 auto;
+            padding: 15mm 20mm;
+            max-width: 160mm;
+            text-align: justify;
+            line-height: 160%;
+        }
+
+        .book h1, .book h2, .book h3 {
+            text-align: left;
+        }
+
+        .book .eq {
+            display: block;
+            text-align: center;
+            margin: 0.5em 0;
+        }
+
+        .book p.eqnum {
+            text-align: center;
+        }
+
+        h1, h2, h3, h4, h5, h6, .errorHeader, .roundBox {
+            font-family: 'Arial Nova', Helvetica, sans-serif;
+            margin: 0.5em 0 0.5em 0;
+            padding: 0;
+            line-height: 150%;
+        }
+
+        h1 {font-size: 2.1em;}
+        h2 {font-size: 1.7em;}
+        h3 {font-size: 1.4em;}
+        h4 {font-size: 1.2em;}
+        h5 {font-size: 1.1em;}
+        h6 {font-size: 1em;}
+
+        p, li {
+            margin: 0.3em 0 0.3em 0;
+            padding: 0;
+            line-height: 150%;
+        }
+
+        p.eqnum {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .eqn {
+            font-family: 'Georgia Pro', 'Century Schoolbook', 'Times New Roman', Times, serif;
+            font-style: normal;
+            color: #333;
+            white-space: nowrap;
+            margin-left: 2em;
+        }
+
+        .col-inl, .col-blk {
+            display: flex;
+            align-items: baseline;
+            gap: 1em;
+            margin: 0.3em 0;
+            line-height: 150%;
+        }
+
+        /* Preserve leading and consecutive spaces inside line-tracked text
+           paragraphs (`'   x` should render as "   x", not collapsed to " x"). */
+        p.line {
+            white-space: pre-wrap;
+        }
+        /* But col-cell spans inside a #blk row should NOT inherit pre-wrap
+           — they have their own flex layout. */
+        .col-cell, .col-cell span {
+            white-space: normal;
+        }
+
+        .col-cell {
+            flex: 1;
+        }
+
+        .col-blk-wrap {
+            margin: 0.3em 0;
+        }
+
+        .cen-line {
+            text-align: center;
+        }
+
+        p.eqnum.cen-line {
+            justify-content: center;
+            gap: 2em;
+        }
+
+        .cen-blk {
+            margin: 0 auto;
+            padding: 5mm 15mm;
+            max-width: 165mm;
+            text-align: justify;
+            line-height: 160%;
+        }
+
+        .cen-blk h1, .cen-blk h2, .cen-blk h3, .cen-blk h4 {
+            text-align: left;
+        }
+
+        .cen-blk .eq {
+            display: block;
+            text-align: center;
+            margin: 0.5em 0;
+        }
+
+        .cen-blk p.eqnum {
+            text-align: center;
+        }
+
+        .cen-blk .col-inl, .cen-blk .col-blk {
+            justify-content: center;
+        }
+
+        .pgb {
+            page-break-before: always;
+        }
+
+        select, kbd {
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        a:hover {
+            background-color: #e9f6ff;
+        }
+
+        .eq, input[type="text"], table.matrix {
+            font-family: 'Georgia Pro', 'Century Schoolbook', 'Times New Roman', Times, serif;
+        }
+
+            .eq var {
+                color: #06d;
+                font-size: 105%;
+            }
+
+            .eq i {
+                color: #086;
+                font-style: normal;
+                font-size: 90%;
+            }
+
+            i.unit {
+                color: #043!important;
+                font-size: 90%!important;
+                vertical-align: -1pt;
+            }
+
+            sup.unit {
+                font-family: Calibri, Candara, Corbel, sans-serif;
+                font-size: 70%!important;
+            }
+
+            .eq b {
+                font-weight: 600;
+            }
+
+            .eq sub {
+                font-family: Calibri, Candara, Corbel, sans-serif;
+                font-size: 80%;
+                vertical-align: -18%;
+                margin-left: 1pt;
+            }
+
+            /* Indices de elemento de vector/matriz  A(i,j) -> A con i,j en subindice,
+               en cursiva y color de la paleta (magenta, como .cond) para diferenciarlos
+               del subindice del NOMBRE (que va en azul de var). */
+            .eq sub.idx {
+                color: #c026a8;
+                font-style: italic;
+            }
+
+            .eq sup {
+                display: inline-block;
+                margin-left: 1pt;
+                margin-top: -3pt;
+                font-size: 75%;
+            }
+
+            .eq small {
+                font-family: Calibri, Candara, Corbel, sans-serif;
+                font-size: 70%;
+            }
+
+                .eq small var {
+                    font-family: 'Georgia Pro', 'Century Schoolbook', 'Times New Roman', Times, serif;
+                    font-size: 8.5pt;
+                }
+
+                .eq small i {
+                    font-family: 'Georgia Pro', 'Century Schoolbook', 'Times New Roman', Times, serif;
+                    font-size: 6pt;
+                }
+
+            .eq u, input, select {
+                background-color: LightYellow;
+            }
+
+                input[type="text"], select {
+                    font-size: 10pt;
+                    padding: 0.2em 0.4em;
+                    border: 0.5pt solid #CCC;
+                    border-radius: 0.35em;
+                    box-shadow: 0.06em 0.06em 0.5em #ddd;
+                    min-width: 3em;
+                }
+
+                input[type="text"] {
+                    text-align: right;
+                }
+
+                input[type="checkbox"],
+                input[type="radio"] {
+                    vertical-align: baseline;
+                    position: relative;
+                    bottom: -1pt;
+                    margin-right: 1pt;
+                }
+
+                    input[type="checkbox"].post:disabled:not(:checked),
+                    input[type="checkbox"].post:disabled:not(:checked) + label,
+                    input[type="radio"].post:disabled:not(:checked),
+                    input[type="radio"].post:disabled:not(:checked) + label {
+                        display: none;
+                    }
+
+                select:disabled {
+                    background: none;
+                    color: #444;
+                }
+
+                select.post:disabled {
+                    font-size: 12pt;
+                    border: none;
+                    box-shadow: none;
+                    color: red;
+                    background: none;
+                    appearance: none;
+                    -webkit-appearance: none;
+                    -moz-appearance: none;
+                }
+
+                select.post:disabled::-ms-expand {
+                    display: none;
+                }
+
+                input[type="text"]:focus {
+                    box-shadow: 0.1em 0.1em 1em #ccc;
+                    color: black;
+                }
+
+        td, th {
+            padding: 2pt 4pt 2pt 4pt;
+            vertical-align: top;
+        }
+
+        small {
+            font-weight: normal;
+        }
+
+        /* Bloque markdown (% #md … % #endmd) del pipeline MATLAB. El color lo da el
+           TEMA (html.dark/html.gold); en print/hoja blanca queda #222 como antes. */
+        .md-block {
+            color: #222;
+        }
+            .md-block code {
+                background: #f2f2f2;
+            }
+            .md-block table th {
+                background: #eef3fa;
+            }
+            .md-block table, .md-block table th, .md-block table td {
+                border-color: #bbb;
+            }
+
+        table {
+            border-collapse: collapse;
+        }
+
+            table.bordered {
+                margin-top: 1em;
+            }
+
+                table.bordered th {
+                    background-color: #F0F0F0;
+                    border: solid 1pt #AAAAAA;
+                }
+
+                table.bordered td {
+                    border: solid 1pt #CCCCCC;
+                }
+
+            table.centered td, .matrix .td {
+                text-align: center;
+            }
+
+            table.data td {
+                text-align: right;
+            }
+
+                table.data td:first-child {
+                    text-align: left;
+                    padding-left: 0;
+                }
+
+        .matrix {
+            display: inline-table;
+        }
+
+        /* Paragraphs containing a cell-array: disable justify so there's no
+           giant gap between K_e = and the wrapped cell-array. */
+        p:has(.cell-array),
+        p:has(.cell-array) .eq {
+            text-align: left !important;
+            word-spacing: normal !important;
+        }
+
+        /* Cell array (MatrixArray) — outer [...] shaped with pseudo-elements
+           Keeps cell-array on SAME line as K_e = ... by using inline-block. */
+        .cell-array {
+            display: inline-block;
+            vertical-align: middle;
+            position: relative;
+            padding: 2pt 8pt;
+            margin: 0 1pt;
+            white-space: nowrap;
+        }
+
+        /* Left bracket [ — left side + top arm + bottom arm */
+        .cell-array::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 5pt;
+            border-left: solid 1.5pt currentColor;
+            border-top: solid 1.5pt currentColor;
+            border-bottom: solid 1.5pt currentColor;
+        }
+
+        /* Right bracket ] — right side + top arm + bottom arm */
+        .cell-array::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 5pt;
+            border-right: solid 1.5pt currentColor;
+            border-top: solid 1.5pt currentColor;
+            border-bottom: solid 1.5pt currentColor;
+        }
+
+        /* Hide the literal [ ] text — pseudo-elements draw the brackets */
+        .cell-array .cell-bracket {
+            display: none;
+        }
+
+        /* Separators between matrices inside cell-array */
+        .cell-array .cell-sep {
+            display: inline-block;
+            width: 6pt;
+        }
+
+        /* Matrices inside cell-array: inline-block + middle align */
+        .cell-array .matrix {
+            display: inline-table;
+            vertical-align: middle;
+        }
+
+        /* Inner matrices keep their own brackets (so each looks like a matrix) */
+
+            .matrix .tr {
+                display: table-row;
+            }
+
+            .matrix .td {
+                white-space: nowrap;
+                padding: 0 1.5pt 0 1.5pt;
+                min-width: 5pt;
+                display: table-cell;
+                font-size: 10pt;
+            }
+
+                .matrix .td:first-child,
+                .matrix .td:last-child {
+                    width: 0.75pt;
+                    min-width: 0.75pt;
+                    max-width: 0.75pt;
+                    padding: 0 1pt 0 1pt;
+                }
+
+                .matrix .td:first-child {
+                    border-left: solid 1pt currentColor;
+                }
+
+                .matrix .td:last-child {
+                    border-right: solid 1pt currentColor;
+                }
+
+            .matrix .tr:first-child .td:first-child,
+            .matrix .tr:first-child .td:last-child {
+                border-top: solid 1pt currentColor;
+            }
+
+            .matrix .tr:last-child .td:first-child,
+            .matrix .tr:last-child .td:last-child {
+                border-bottom: solid 1pt currentColor;
+            }
+
+        .block {
+            display: inline-block;
+            vertical-align: middle;
+            padding-left: 4pt;
+            margin-left: -1pt;
+            border-left: solid 1pt #80b0e8;
+            background: linear-gradient(to right, rgba(0, 192, 255, 0.06), rgba(0, 192, 255, 0.03));
+        }
+
+            .block .block {
+                background: linear-gradient(to right, rgba(0, 192, 255, 0.04), rgba(0, 192, 255, 0.02));
+            }
+
+        .dvcs:has(.block):not(.block *) {
+            display: inline-block;
+            border-left: solid 1pt #80b0e8;
+            padding-left: 0;
+            margin-left: 3pt;
+        }
+
+            .dvcs:has(.block):not(.block *)::before {
+                content: " 🞀";
+                font-size: 9pt;
+                color: #90c4f0;
+                margin-left: -4.5pt;
+            }
+
+        .arr {
+            color: #90c4f0;
+        }
+
+        .r0, .r1, .r2, .r3,
+        .o0, .o1, .o2, .o3,
+        .b1, .b2, .b3,
+        .c1, .c2, .c3, .c4,
+        .c5, .c6, .c7, .c8 {
+            display: inline-block;
+        }
+
+        .r0, .r1, .r2, .r3 {
+            margin-top: -1.5pt;
+            margin-right: 1.5pt;
+            vertical-align: top;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: right top;
+        }
+
+        .o0, .o1, .o2, .o3 {
+            border-top: solid 0.75pt;
+            line-height: 130%;
+            vertical-align: middle;
+            margin-top: 0.75pt;
+            padding-top: 1.25pt;
+            padding-left: 1pt;
+            padding-right: 1pt;
+        }
+
+        .r {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 150%;
+            display: inline-block;
+            vertical-align: top;
+            margin-left: -9.5pt;
+            position: relative;
+            top: 1pt;
+        }
+
+        .r0 {
+            content: "";
+            background-image: url("data: image/svg+xml;base64,PHN2ZyB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDEwIDIwIiBoZWlnaHQ9IjE1cHQiIHdpZHRoPSIxMHB4Ij4NCiAgPHBvbHlsaW5lIHBvaW50cz0iMCwxMyAyLDEyIDUsMTkgOSwwIiBzdHlsZT0ic3Ryb2tlOmJsYWNrOyBzdHJva2Utd2lkdGg6MC42cHQ7IHN0cm9rZS1saW5lam9pbjpyb3VuZDsgc3Ryb2tlLWxpbmVjYXA6cm91bmQ7IGZpbGw6bm9uZSIgLz4NCiAgPGxpbmUgeDE9IjIuMiIgeTE9IjEyLjMiIHgyPSI0LjYiIHkyPSIxOC43IiBzdHlsZT0ic3Ryb2tlOmJsYWNrOyBzdHJva2Utd2lkdGg6MC44cHQ7IHN0cm9rZS1saW5lY2FwOnJvdW5kOyIgLz4NCjwvc3ZnPg==");
+            width: 8pt;
+            height: 16pt;
+            margin-left: -8pt;
+        }
+
+        .r1 {
+            content: "";
+            background-image: url("data: image/svg+xml;base64,PHN2ZyB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDE1IDQwIiBoZWlnaHQ9IjMwcHQiIHdpZHRoPSIxNXB4Ij4NCiAgPHBvbHlsaW5lIHBvaW50cz0iMSwyNiAzLDI0IDgsMzggMTQsMCIgc3R5bGU9InN0cm9rZTpibGFjazsgc3Ryb2tlLXdpZHRoOjAuNnB0OyBzdHJva2UtbGluZWpvaW46cm91bmQ7IHN0cm9rZS1saW5lY2FwOnJvdW5kOyBmaWxsOm5vbmUiIC8+DQogIDxsaW5lIHgxPSIzLjIiIHkxPSIyNC40IiB4Mj0iNy42IiB5Mj0iMzcuNiIgc3R5bGU9InN0cm9rZTpibGFjazsgc3Ryb2tlLXdpZHRoOjFwdDsgc3Ryb2tlLWxpbmVjYXA6cm91bmQ7IiAvPg0KPC9zdmc+");
+            width: 12pt;
+            height: 32pt;
+            margin-left: -12pt;
+        }
+
+        .r2 {
+            content: "";
+            background-image: url("data: image/svg+xml;base64,PHN2ZyB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDIwIDYwIiBoZWlnaHQ9IjQ1cHQiIHdpZHRoPSIyMHB4Ij4NCiAgPHBvbHlsaW5lIHBvaW50cz0iMiwzNyA1LDM0IDExLDU1IDE5LDAiIHN0eWxlPSJzdHJva2U6YmxhY2s7IHN0cm9rZS13aWR0aDowLjZwdDsgc3Ryb2tlLWxpbmVqb2luOnJvdW5kOyBzdHJva2UtbGluZWNhcDpyb3VuZDsgZmlsbDpub25lIiAvPg0KICA8bGluZSB4MT0iNS4xIiB5MT0iMzQuNiIgeDI9IjEwLjYiIHkyPSI1NC40IiBzdHlsZT0ic3Ryb2tlOmJsYWNrOyBzdHJva2Utd2lkdGg6MS4ycHQ7IHN0cm9rZS1saW5lY2FwOnJvdW5kOyIgLz4NCjwvc3ZnPg==");
+            width: 16pt;
+            height: 48pt;
+            margin-left: -16pt;
+        }
+
+        .r3 {
+            content: "";
+            background-image: url("data: image/svg+xml;base64,PHN2ZyB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDI1IDgwIiBoZWlnaHQ9IjYwcHQiIHdpZHRoPSIyNXB4Ij4NCiAgPHBvbHlsaW5lIHBvaW50cz0iMyw1MCA3LDQ2IDE1LDc0IDI0LDAiIHN0eWxlPSJzdHJva2U6YmxhY2s7IHN0cm9rZS13aWR0aDowLjZwdDsgc3Ryb2tlLWxpbmVqb2luOnJvdW5kOyBzdHJva2UtbGluZWNhcDpyb3VuZDsgZmlsbDpub25lIiAvPg0KICA8bGluZSB4MT0iNy4xIiB5MT0iNDYuOCIgeDI9IjE0LjUiIHkyPSI3My4yIiBzdHlsZT0ic3Ryb2tlOmJsYWNrOyBzdHJva2Utd2lkdGg6MS4ycHQ7IHN0cm9rZS1saW5lY2FwOnJvdW5kOyIgLz4NCjwvc3ZnPg==");
+            width: 19pt;
+            height: 62pt;
+            margin-left: -19pt;
+        }
+
+        .nth {
+            position: relative;
+            bottom: 1pt;
+        }
+
+        .eq small.nth {font-size: 70%;}
+        .dvr small {font-size: 70%;}
+        .dvr small var {font-size: 105%;}
+        sup.raised {vertical-align: top;}
+        sup .r0, sup .r1, sup .r2, sup .r3 {
+            zoom: 0.7;
+            -moz-transform: scale(0.7);
+            -webkit-transform: scale(0.7);
+            transform: scale(0.7);
+            transform-origin: top right;
+            max-height: none;
+        }
+
+        sup .r0 { margin-left: -5pt; }
+        sup .r1 { margin-left: -11pt; }
+        sup .r2 { margin-left: -13pt; }
+        sup .r3 { margin-left: -16pt; }
+
+        .b1, .b2, .b3, .c1, .c2, .c3, .c4, .c5, .c6, .c7, .c8 {
+            vertical-align: middle;
+            font-weight: 100;
+            font-stretch: ultra-condensed;
+        }
+
+        .b2, .b3, .c2, .c3, .c4, .c5, .c6, .c7, .c8 {
+            font-family: 'Jost* Hairline', sans-serif;
+        }
+
+        .b0, .b1, .c1 {
+            font-family: 'Jost* Thin', sans-serif;
+        }
+
+        .b0 {
+            font-size: 120%;
+            font-weight: 600;
+            padding: 0 1pt 0 1pt;
+        }
+
+        .b1 {
+            font-size: 240%;
+            margin-top: -3pt;
+            margin-left: -1pt;
+            margin-right: -1pt;
+        }
+
+        .b2 {
+            font-size: 370%;
+            margin-top: -5pt;
+            margin-left: -3pt;
+            margin-right: -3pt;
+        }
+
+        .b3 {
+            font-size: 520%;
+            margin-top: -8pt;
+            margin-left: -5pt;
+            margin-right: -5pt;
+        }
+
+        .c1 {
+            font-size: 240%;
+            margin-top: -4pt;
+        }
+
+        .c2 {
+            font-size: 360%;
+            margin-top: -6pt;
+            margin-left: -2.5pt;
+            margin-right: -0.5pt;
+        }
+
+        .c3 {
+            font-size: 480%;
+            margin-top: -8pt;
+            margin-left: -3pt;
+            margin-right: -1pt;
+        }
+
+        .c4 {
+            font-size: 600%;
+            margin-top: -10pt;
+            margin-left: -4pt;
+            margin-right: -2pt;
+            transform: scaleX(0.9);
+        }
+
+        .c5 {
+            font-size: 710%;
+            margin-top: -11.5pt;
+            margin-left: -6pt;
+            margin-right: -4pt;
+            transform: scaleX(0.8);
+        }
+
+        .c6 {
+            font-size: 820%;
+            margin-top: -13pt;
+            margin-left: -7pt;
+            margin-right: -5pt;
+            transform: scaleX(0.7);
+        }
+
+        .c7 {
+            font-size: 930%;
+            margin-top: -14.5pt;
+            margin-left: -8pt;
+            margin-right: -6pt;
+            transform: scaleX(0.6);
+        }
+
+        .c8 {
+            font-size: 1040%;
+            margin-top: -16pt;
+            margin-left: -9pt;
+            margin-right: -7pt;
+            transform: scaleX(0.5);
+        }
+
+        .dvc, .dvr, .dvs {
+            display: inline-block;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        /* Simbolo integral (∫) y n-ary (∑, ∏) inline grandes */
+        .intsym {
+            font-family: "Cambria Math", "Georgia Pro", Georgia, serif;
+            font-style: italic;
+            font-size: 180%;
+            line-height: 80%;
+            vertical-align: -0.25em;
+            color: #4080a0;
+            margin: 0 1pt;
+            font-weight: 200;
+        }
+        .narysym {
+            font-family: "Cambria Math", "Georgia Pro", Georgia, serif;
+            font-style: normal;
+            font-size: 160%;
+            line-height: 80%;
+            vertical-align: -0.15em;
+            color: currentColor;
+            margin: 0 1pt;
+        }
+        .intsym + sub, .narysym + sub {
+            font-size: 65%;
+            vertical-align: -0.6em;
+            margin-right: 0.1em;
+        }
+        .intsym + sub + sup, .narysym + sub + sup {
+            font-size: 65%;
+            vertical-align: 0.8em;
+            margin-left: -0.6em;
+            margin-right: 0.15em;
+        }
+
+        /* Matriz con corchetes flex-stretch (auto-altura) */
+        .mat {
+            display: inline-flex;
+            vertical-align: middle;
+            align-items: stretch;
+            margin: 0.25em 0.1em;
+            font-style: normal;
+        }
+        .mat .lb, .mat .rb {
+            width: 0.45em;
+            min-height: 1.2em;
+            border-top: 1.4pt solid currentColor;
+            border-bottom: 1.4pt solid currentColor;
+            flex-shrink: 0;
+        }
+        .mat .lb {
+            border-left: 1.4pt solid currentColor;
+            margin-right: 0.35em;
+        }
+        .mat .rb {
+            border-right: 1.4pt solid currentColor;
+            margin-left: 0.35em;
+        }
+        .mat .cells {
+            display: table;
+            border-collapse: collapse;
+        }
+        .mat .row {
+            display: table-row;
+        }
+        .mat .cell {
+            display: table-cell;
+            padding: 0.15em 0.55em;
+            vertical-align: middle;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .dvc {
+            padding-left: 2pt;
+            padding-right: 2pt;
+            text-align: center;
+            line-height: 110%;
+        }
+
+        .dvr {
+            text-align: center;
+            line-height: 110%;
+            position: relative;
+            top: -3pt;
+        }
+
+        .dvs {
+            text-align: left;
+            line-height: 110%;
+        }
+
+        .dvl {
+            display: block;
+            border-bottom: solid 1pt currentColor;
+            margin-top: 1pt;
+            margin-bottom: 1pt;
+        }
+
+        .nary {
+            color: currentColor;
+            font-size: 240%;
+            font-family: Georgia Pro Light, serif;
+            font-weight: 200;
+            line-height: 70%;
+            display: block;
+            margin: 0 1pt 2.5pt 1pt;
+        }
+
+            .nary em {
+                display: block;
+                transform: scaleX(0.7) rotate(7deg);
+            }
+
+        .dvc.down {
+            position: relative;
+            top: 0.5em;
+        }
+
+        .dvc.up {
+            position: relative;
+            bottom: 0.6em;
+        }
+
+        .low {
+            font-size: 70%;
+            display: inline-block;
+            position: relative;
+            top: 1.2em;
+        }
+
+        .cond {
+            color: #E000D0;
+        }
+
+        .err {
+            color: Crimson;
+            background-color: #FEE;
+        }
+
+        .ok {
+            color: Green;
+            background-color: #F0FFF0;
+        }
+
+        .ref {
+            float: right;
+            margin-left: 18pt;
+            color: Green;
+            background-color: #F8FFF0;
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        .side {
+            float: right;
+            max-width: 50%;
+        }
+
+        .plot {
+            max-width: 100%
+        }
+
+        .indent {
+            border-left: 0.75pt solid #dddddd;
+            padding-left: 2em;
+        }
+
+        span.indent {
+            display: inline-block;
+        }
+
+        .fold {
+            height: 2.4em;
+            overflow: hidden;
+        }
+
+        .unfold {
+            height: auto;
+            overflow: auto;
+        }
+
+            .fold > :first-child, .unfold > :first-child {
+                cursor: pointer;
+            }
+
+                .fold > :first-child:hover, .unfold > :first-child:hover {
+                    color: #0066bb;
+                    text-decoration: underline;
+                }
+
+                .fold > :first-child::after {
+                    content: " ... ▼";
+                    font-size: 80%;
+                }
+
+                .unfold > :first-child::after {
+                    content: " ▲";
+                    font-size: 80%;
+                }
+
+        .vec {
+            font-family: 'Cambria Math', serif;
+            color: #8af;
+            font-style: normal;
+            display: inline-block;
+            vertical-align: 2pt;
+            margin-left: 3pt;
+            margin-right: -7pt;
+        }
+
+        small .vec, sup .vec {
+            margin-left: 2pt;
+            margin-right: -6pt;
+        }
+
+        #Units {
+            float: right;
+        }
+
+        /* subplot(m,n,k) de MATLAB → GRID real de n columnas. Los paneles se colocan en
+           fila-mayor (k=1,2,3 arriba / 4,5,6 abajo). --sp-cols lo inyecta el motor. Fuera de
+           subplot, cada gráfica es un bloque normal a ancho completo (como MATLAB figure). */
+        .matlab-subplot-grid {
+            display: grid !important;
+            grid-template-columns: repeat(var(--sp-cols, 3), minmax(0, 1fr));
+            gap: .6em; margin: 1em 0; width: 100%; max-width: calc(var(--sp-cols, 3) * 560px);   /* como las imagenes de Python: crece con el zoom hasta el ancho del panel */
+            align-items: start; justify-items: stretch;
+        }
+        /* Celda uniforme: el aspect-ratio 4:3 va en la PROPIA celda → como todas las columnas son
+           1fr (mismo ancho), todas las celdas tienen la MISMA altura → 6 cuadros idénticos, como
+           MATLAB. El contenido (plot/svg) se centra dentro con object-fit:contain, sin desbordar.
+           El borde oro marca el límite exacto de cada cuadro. */
+        .matlab-subplot-grid .sp-cell {
+            min-width: 0; overflow: hidden; box-sizing: border-box;
+            aspect-ratio: 4 / 3;
+            border: 1px solid #c9a227;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .matlab-subplot-grid .sp-cell .matlab-plot,
+        .matlab-subplot-grid .sp-cell .matlab-svg {
+            display: block !important; width: 100% !important; height: 100% !important;
+            max-width: 100% !important; overflow: hidden;
+        }
+        .matlab-subplot-grid .sp-cell .matlab-plot img,
+        .matlab-subplot-grid .sp-cell .matlab-svg svg,
+        .matlab-subplot-grid .sp-cell .matlab-plot > div {
+            width: 100% !important; height: 100% !important; max-width: 100% !important;
+            object-fit: contain;
+        }
+        @media screen {
+            .no-screen {
+                display: none;
+            }
+            /* En PANTALLA el reporte usa TODO el ancho de la ventana (sobre todo maximizado con
+               ⛶ Output). El ancho de hoja A4 (190mm) se conserva SOLO para imprimir/PDF/Word. */
+            body { max-width: none !important; margin-left: 8px; margin-right: 8px; }
+            /* ===== TEMA OSCURO — SOLO PANTALLA y SOLO con html.dark (lo pone la app segun el
+               toggle Dark/Gold). print/PDF y Word se quedan SIEMPRE en HOJA BLANCA. ===== */
+            html.dark { background-color: #14110b; }
+            html.dark body { background-color: #1a1712 !important; color: #E8E2D4 !important; }
+            html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6,
+            html.dark .errorHeader, html.dark .roundBox { color: #E8E2D4 !important; }
+            html.dark .eq var { color: #6DB3FF !important; }              /* variables → azul claro */
+            html.dark .eq i, html.dark i.unit { color: #4EC9B0 !important; }  /* unidades → teal */
+            html.dark .eq sub.idx { color: #D67AD2 !important; }          /* índices A(i,j) → magenta claro */
+            html.dark .matrix.sym { color: #B39DDB !important; }        /* matriz simbólica: el #5d2b8a de hoja blanca no se lee en oscuro */
+            html.dark .cond { color: #FF8AE0 !important; }
+            html.dark .value { background-color: #232019 !important; }
+            html.dark a { color: #6DB3FF; }
+            html.dark a:hover { background-color: #2A2616 !important; }
+            html.dark table, html.dark th, html.dark td { border-color: #3A3226 !important; }
+            html.dark table.bordered th { background-color: #262016 !important; }
+            /* Glifos ∫ y √ (trazo negro embebido) → claros en pantalla; en print quedan negros */
+            html.dark .r0, html.dark .r1, html.dark .r2, html.dark .r3 { filter: invert(1) brightness(1.35); }
+            /* Bloque markdown (md-block): sin color hardcodeado inline, se tine por tema */
+            html.dark .md-block { color: #E8E2D4 !important; }
+            html.dark .md-block code { background: #2A2616 !important; }
+            html.dark .md-block table th { background: #262016 !important; }
+            html.dark .md-block table, html.dark .md-block table th, html.dark .md-block table td { border-color: #3A3226 !important; }
+
+            /* ===== TEMA ORO (parchment cálido) — SOLO PANTALLA, con html.gold ===== */
+            html.gold { background-color: #e4d9bd; }
+            html.gold body { background-color: #ede4ce !important; color: #2B2416 !important; }
+            html.gold h1, html.gold h2, html.gold h3, html.gold h4, html.gold h5, html.gold h6,
+            html.gold .errorHeader, html.gold .roundBox { color: #2B2416 !important; }
+            html.gold .eq var { color: #1565C0 !important; }
+            html.gold .eq i, html.gold i.unit { color: #0F766E !important; }
+            html.gold .eq sub.idx { color: #B8267A !important; }
+            html.gold .cond { color: #B8267A !important; }
+            html.gold .value { background-color: #f4ecd6 !important; }
+            html.gold a { color: #1565C0; }
+            html.gold a:hover { background-color: #f7eecf !important; }
+            html.gold table, html.gold th, html.gold td { border-color: #cdbf9c !important; }
+            html.gold table.bordered th { background-color: #e0d4b2 !important; }
+            html.gold .md-block { color: #2B2416 !important; }
+            html.gold .md-block code { background: #f4ecd6 !important; }
+            html.gold .md-block table th { background: #e0d4b2 !important; }
+            html.gold .md-block table, html.gold .md-block table th, html.gold .md-block table td { border-color: #cdbf9c !important; }
+        }
+
+        @media print {
+            .side {
+                zoom: 0.8;
+                -moz-transform: scale(0.8);
+            }
+
+            /* GUARDRAIL: PDF/impresión SIEMPRE en hoja BLANCA con texto negro, aunque la pantalla
+               esté en oscuro. Fuerza el papel y neutraliza cualquier fuga del tema de pantalla. */
+            body {
+                margin: 0;
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            h1, h2, h3, h4, h5, h6, .errorHeader, .roundBox { color: #000 !important; }
+            .value { background-color: #f4fbff !important; }
+            .r0, .r1, .r2, .r3 { filter: none !important; }   /* glifos ∫√ negros en papel */
+
+            .no-print {
+                display: none;
+            }
+        }
+
+        @page {
+            size: A4 portrait;
+            margin-left: 20mm;
+            margin-right: 10mm;
+            margin-top: 10mm;
+            margin-bottom: 10mm;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .value {
+            position: relative;
+            background-color: #f4fbff;
+            border-radius: 3pt;
+        }
+
+            .value:after {
+                content: "";
+                position: absolute;
+                left: 100%;
+                top: -100%;
+                transform: translateY(-50%);
+                margin-left: 2pt;
+                height: 16pt;
+                line-height: 16pt;
+                vertical-align: middle;
+                width: fit-content;
+                white-space: nowrap;
+                min-width: 10pt;
+                z-index: 1;
+                padding: 0 6pt 0 6pt;
+                border-radius: 6pt 6pt 6pt 0;
+                background: #000;
+                color: #fff;
+                font-family: 'Segoe UI', sans-serif;
+                font-style: normal;
+                font-size: 10pt;
+                text-align: center;
+                display: none;
+                opacity: 0;
+                transition: opacity 2s;
+                user-select: none;
+                -webkit-user-select: none;
+                -ms-user-select: none;
+                -moz-user-select: none;
+            }
+
+            .value:hover:after {
+                content: attr(data-value);
+                display: block;
+                opacity: 1;
+            }
+
+        .errorHeader {
+            color: white;
+            background-color: crimson;
+            font-size: 10pt;
+            position: fixed;
+            top: 0;
+            left: 0;
+            margin-top: 0;
+            width: 100vw;
+            max-width: 100%;
+            height: 1.8em;
+            line-height: 1.2em;
+            padding-left: 6pt;
+            overflow-x: hidden;
+        }
+
+        .roundBox {
+            background-color: #fee;
+            color: crimson;
+            font-size: 9pt;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            display: inline-block;
+            border-radius: 4pt;
+            min-width: 1.1em;
+            padding-left: 2pt;
+            padding-right: 2pt;
+            margin-top: 2pt;
+        }
+
+            .roundBox:hover {
+                background-color: white;
+            }
+
+        .lineLink {
+            background: none;
+            color: #b0e0ff;
+            font-family: Calibri, sans-serif;
+            font-size: 10pt;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: left;
+            display: inline-block;
+            position: absolute;
+            left: 0;
+            width: 2em;
+            height: 4em;
+            z-index: 1;
+        }
+
+            .lineLink:hover {
+                background: none;
+                color: #09e;
+            }
+
+    /* --- Matrices ARRASTRABLES: manija abajo-derecha para ver mas o menos celdas --- */
+    .matrix[data-hk-cells] { position: relative; }
+    .mat-grip { position:absolute; right:-2px; bottom:-2px; width:16px; height:16px;
+        cursor:nwse-resize; opacity:.4; transition:opacity .15s; z-index:3; }
+    .mat-grip::before { content:''; position:absolute; right:2px; bottom:2px; width:11px; height:11px;
+        border-right:2.5px solid #4a90d9; border-bottom:2.5px solid #4a90d9; }
+    .matrix:hover > .mat-grip, .mat-resizing > .mat-grip { opacity:1; }
+    .mat-resizing { outline:1.5px dashed #4a90d9 !important; outline-offset:3px; }
