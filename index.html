@@ -23,13 +23,13 @@ b = [1; 2; 3];
 x = A \ b
 [V, D] = eig(A)</textarea><div id="out" class="lab"></div></main>
 <script type="module">
-const ej=['Sistema_Lineal_3x3','Matrices_Operaciones','Eigenvalores_Eigenvectores','Norma_y_Condicion','Sistema_Simbolico'];
+const ej=['Barra_Traccion_FEM','Barra_Fluye_FEM','Sistema_Lineal_3x3','Matrices_Operaciones','Eigenvalores_Eigenvectores','Norma_y_Condicion','Sistema_Simbolico'];
 const sel=document.getElementById('ej'),src=document.getElementById('src'),out=document.getElementById('out'),st=document.getElementById('st'),run=document.getElementById('run');
 for(const n of ej)sel.add(new Option(n.replace(/_/g,' '),n));
 sel.onchange=async()=>{if(sel.value){src.value=await (await fetch('ejemplos/'+sel.value+'.m')).text();go();}};
 function go(){const t=performance.now();try{out.innerHTML=window.calcpadLabWasm.convert(src.value);st.textContent=(performance.now()-t).toFixed(0)+' ms, en tu navegador'}catch(e){out.textContent=String(e)}}
 run.onclick=go;src.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();go()}});
-const ready=()=>{run.disabled=false;st.textContent='motor listo';go()};
+const ready=async()=>{run.disabled=false;st.textContent='motor listo';const q=new URLSearchParams(location.search).get('ej');if(q&&ej.includes(q)){sel.value=q;src.value=await (await fetch('ejemplos/'+q+'.m')).text();}go()};
 window.calcpadLabWasm?.ready?ready():window.addEventListener('calcpad-lab-wasm-ready',ready);
 await import('./main.js');
 </script></body></html>
