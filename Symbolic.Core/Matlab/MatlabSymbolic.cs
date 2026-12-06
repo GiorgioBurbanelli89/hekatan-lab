@@ -1558,6 +1558,9 @@ namespace Calcpad.Core.Matlab
             => n is SymConst c && Math.Abs(c.Value) < 1e-12;
         private static List<double> DurandKerner(double[] coefs, int deg)
         {
+            // Durand-Kerner exige polinomio MÓNICO: P(r)/Π(r - rj) solo es el paso correcto si a_n = 1.
+            // Sin normalizar, 5x³ − 3x no convergía y solve() devolvía [] (6-dic-2026).
+            { var cn = new double[deg + 1]; for (int i = 0; i <= deg; i++) cn[i] = coefs[i] / coefs[deg]; coefs = cn; }
             // Durand-Kerner para raíces de polinomio. Retorna solo raíces reales (filtrado).
             var rRe = new double[deg];
             var rIm = new double[deg];
@@ -1606,6 +1609,7 @@ namespace Calcpad.Core.Matlab
             var realRoots = new List<double>();
             for (int k = 0; k < deg; k++)
                 if (Math.Abs(rIm[k]) < 1e-6) realRoots.Add(rRe[k]);
+            for (int k = 0; k < realRoots.Count; k++) if (Math.Abs(realRoots[k]) < 1e-12) realRoots[k] = 0;          // la raíz 0 sale como 1e-17
             realRoots.Sort();
             return realRoots;
         }
