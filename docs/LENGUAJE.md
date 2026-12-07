@@ -63,5 +63,5 @@ atributos · `%'\ …` escape · `%'<table>…</table>` HTML crudo.
 | `%#nogreek` | `%#greek` | nombres literales ↔ símbolo griego |
 | `%% Sección` | — | sección MATLAB oculta |
 
-Ejemplos completos en la carpeta [`_ejemplos_render/`](_ejemplos_render) y el
-[manual de formato](_ejemplos_render/MANUAL_FORMATO_HEKATAN_LAB.md).
+Ejemplos completos en la carpeta [`_ejemplos_render/`](../_ejemplos_render) y el
+[manual de formato](../_ejemplos_render/MANUAL_FORMATO_HEKATAN_LAB.md).
