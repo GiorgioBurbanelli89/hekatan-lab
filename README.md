@@ -73,6 +73,18 @@
 [LinkedIn — Jorge Burbano](https://www.linkedin.com/in/jorge-burbano-037444113/) ·
 [TikTok @hekatan.engineers](https://www.tiktok.com/@hekatan.engineers)
 
+## OpenSees
+
+**ES.** Algunos archivos son traducciones/portes de OpenSees u otros programas con fines académicos y de verificación; conservan el aviso de copyright original © The Regents of the University of California y se rigen por la licencia de OpenSees (uso no comercial), no por la licencia de este repositorio (los de FEAPpv: © The Regents of the University of California, licencia de FEAPpv). El resto es código propio. OpenSees no está incluido (sin binarios); para correr los scripts, consigue OpenSees de la fuente oficial: [github.com/OpenSees/OpenSees](https://github.com/OpenSees/OpenSees) o [opensees.berkeley.edu](https://opensees.berkeley.edu), o `pip install openseespy`.
+
+**EN.** Some files are translations/ports of OpenSees or other programs for academic and verification purposes; they keep the original copyright notice © The Regents of the University of California and are governed by the OpenSees license (non-commercial use), not by this repository's license (FEAPpv ones: © The Regents of the University of California, FEAPpv license). The rest is original code. OpenSees is not included (no binaries); to run the scripts, get OpenSees from the official source: [github.com/OpenSees/OpenSees](https://github.com/OpenSees/OpenSees) or [opensees.berkeley.edu](https://opensees.berkeley.edu), or `pip install openseespy`.
+
+- `Examples-Lab/07 Mecanica Estructural/concrete_asdconcrete1d.m`, `steel_asdsteel1d.m` (y sus copias en `desde_tmp_2026-08-03/rlab/07/`) — portes de ASDConcrete1D / ASDSteel1D (ASDEA, en OpenSees) · ports (licencia OpenSees).
+- `cilindro_asdconcrete.m` — formulación ASDConcrete3D portada de OpenSees/STKO · ported (licencia OpenSees).
+- `Examples-Lab/25 OpenSees ShellMITC4/shell_mitc4_opensees.m` — traducción línea a línea de ShellMITC4 · line-by-line translation (licencia OpenSees); `ref_opensees/*.csv` = resultados de OpenSees para verificar.
+
+Abaqus®, SAP2000®, ETABS®, GEO5® son marcas de sus dueños; se nombran solo para comparar resultados, sin afiliación. · Abaqus®, SAP2000®, ETABS®, GEO5® are trademarks of their owners; named only to compare results, no affiliation.
+
 ## Créditos y licencia · Credits & license
 MIT — ver [LICENSE](LICENSE). La base de render/UI viene de [Calcpad](https://codeberg.org/proektsoft/Calcpad) (Nedelcho Ganchovski / PROEKTSOFT, MIT). Parte del simbólico se envía primero a Giac (GPL-3.0, `giac.dll`). Lista completa en [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 

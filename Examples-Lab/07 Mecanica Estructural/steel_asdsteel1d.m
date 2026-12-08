@@ -1,4 +1,10 @@
 %% ASDSteel1D — acero uniaxial plastico-dano (Chaboche + fractura) ciclico
+% OpenSees - Open System for Earthquake Engineering Simulation
+% (C) Copyright 1999, The Regents of the University of California. All Rights Reserved.
+% Commercial use of this program without express permission of the University of California, Berkeley,
+% is strictly prohibited. See the file 'COPYRIGHT' of OpenSees (github.com/OpenSees/OpenSees).
+% Material original de ASDEA Software (M. Petracca, G. Camata et al.), incluido en OpenSees.
+% Traducción/port con fines académicos y de verificación: se rige por la licencia de OpenSees, no por la de este repositorio.
 % -------------------------------------------------------------------------
 % Porta la FORMULACION del material ASDSteel1D de ASDEA (OpenSees) a Lab.
 %   Alessia Casalucci, Massimo Petracca, Guido Camata - ASDEA Software 2025

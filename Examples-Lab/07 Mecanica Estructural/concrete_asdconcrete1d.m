@@ -1,4 +1,10 @@
 %% ASDConcrete1D — hormigon uniaxial plastico-dano (esfuerzo efectivo + IMPL-EX)
+% OpenSees - Open System for Earthquake Engineering Simulation
+% (C) Copyright 1999, The Regents of the University of California. All Rights Reserved.
+% Commercial use of this program without express permission of the University of California, Berkeley,
+% is strictly prohibited. See the file 'COPYRIGHT' of OpenSees (github.com/OpenSees/OpenSees).
+% Material original de ASDEA Software (M. Petracca, G. Camata et al.), incluido en OpenSees.
+% Traducción/port con fines académicos y de verificación: se rige por la licencia de OpenSees, no por la de este repositorio.
 % -------------------------------------------------------------------------
 % Porta la FORMULACION EXACTA del material ASDConcrete1D de ASDEA (OpenSees).
 %   Massimo Petracca, Guido Camata - ASDEA Software, Italy
